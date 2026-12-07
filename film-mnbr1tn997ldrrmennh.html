@@ -73,7 +73,7 @@
      desktop resta comunque sotto il testo, nella stessa colonna destra
      (grid-template-areas ripete "info" due volte in verticale per farla
      spanning) — su mobile invece va sotto la locandina, vedi media query */
-  .layout{display:grid;grid-template-columns:220px 1fr;grid-template-areas:"poster info" "poster gallery";gap:32px;}
+  .layout{display:grid;grid-template-columns:270px minmax(0,1fr);grid-template-areas:"poster info" "poster gallery";gap:32px 48px;}
   .poster-col{grid-area:poster;}
   .info-col{grid-area:info;}
   .gallery-col{grid-area:gallery;}
@@ -109,12 +109,12 @@
      riquadro per ogni orario di quel giorno (solo ora+sala) — niente più
      giorno/data ripetuti su ogni box, niente separatore tra un giorno e
      l'altro: lo fa già il bordo della card */
-  /* Colonna stretta (220px, a fianco della locandina): due card per riga
+  /* Colonna stretta (270px, a fianco della locandina): due card per riga
      invece di una, con gli orari di quel giorno impilati dentro invece
      che affiancati — sfrutta meglio la larghezza della colonna. Su
      mobile (colonna piena larghezza pagina) si torna alle card affiancate
      "a pacchetto" (flex-wrap, non più a griglia fissa), vedi media query */
-  .days-list{display:grid;grid-template-columns:repeat(2,1fr);align-items:start;gap:12px;}
+  .days-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:12px;}
   /* Il badge sporge sopra il bordo della card (top:-8px): con righe
      ravvicinate rischia di toccare la riga sopra — solo le card con
      badge guadagnano un filo di margine in più, le altre restano invariate */
@@ -246,7 +246,7 @@
     <main>
       <div class="layout">
         <div class="poster-col">
-          <h2>Prossimi spettacoli</h2><div class="days-list"><div class="day-card"><div class="day-card-head"><span class="dc-day">Martedì</span><span class="dc-date">08/12</span></div><div class="day-card-times"><a class="dc-time" href="https://multisala.mendrisiocinema.ch/film/il-gatto-col-cappello_2025/52925#sala" target="_blank" rel="noopener">14:00<span class="dc-sala">1908</span></a></div></div><div class="day-card"><div class="day-card-head"><span class="dc-day">Mercoledì</span><span class="dc-date">09/12</span></div><div class="day-card-times"><a class="dc-time" href="https://multisala.mendrisiocinema.ch/film/il-gatto-col-cappello_2025/52926#sala" target="_blank" rel="noopener">16:00<span class="dc-sala">1908</span></a></div></div></div>
+          <h2>Prossimi spettacoli</h2><div class="days-list"><div class="day-card"><div class="day-card-head"><span class="dc-day">Martedì</span><span class="dc-date">08/12</span></div><div class="day-card-times"><a class="dc-time" href="https://multisala.mendrisiocinema.ch/film/il-gatto-col-cappello_2025/52925#sala" target="_blank" rel="noopener">14:00<span class="dc-sala">1908</span></a></div></div><div class="day-card"><div class="day-card-head"><span class="dc-day">Mercoledì</span><span class="dc-date">09/12</span></div><div class="day-card-times"><a class="dc-time" href="https://multisala.mendrisiocinema.ch/film/il-gatto-col-cappello_2025/52926#sala" target="_blank" rel="noopener">16:00<span class="dc-sala">1908</span></a></div></div><div class="day-card"><div class="day-card-head"><span class="dc-day">Sabato</span><span class="dc-date">12/12</span></div><div class="day-card-times"><a class="dc-time" href="https://mendrisiocinema.ch/film/3961" target="_blank" rel="noopener">14:05<span class="dc-sala">Ciak</span></a></div></div><div class="day-card"><div class="day-card-head"><span class="dc-day">Domenica</span><span class="dc-date">13/12</span></div><div class="day-card-times"><a class="dc-time" href="https://mendrisiocinema.ch/film/3961" target="_blank" rel="noopener">14:15<span class="dc-sala">Teatro</span><span class="mini-dtsx-badge" role="button" tabindex="0" onclick="event.preventDefault();event.stopPropagation();openLaserDtsxModalFilm()" onkeydown="if(event.key==='Enter'){event.preventDefault();event.stopPropagation();openLaserDtsxModalFilm();}" aria-haspopup="dialog" aria-label="Laser Image e Audio Immersivo DTS:X">Laser · DTS:X</span></a></div></div><div class="day-card"><div class="day-card-head"><span class="dc-day">Mercoledì</span><span class="dc-date">16/12</span></div><div class="day-card-times"><a class="dc-time" href="https://mendrisiocinema.ch/film/3961" target="_blank" rel="noopener">14:15<span class="dc-sala">Mignon</span></a></div></div></div>
           <div class="poster-inner">
             <img src="https://cdn.18tickets.net/mendrisio/uploads/film/playbill/3961/efc35bf1-2113-4aa2-bc27-84bae66f78f4.jpg" alt="Il gatto col cappello">
             <a class="book-btn" href="https://mendrisiocinema.ch/film/3961" target="_blank" rel="noopener">Acquista / Prenota</a>

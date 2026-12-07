@@ -9,7 +9,7 @@
 <meta property="og:type" content="video.movie">
 <meta property="og:title" content="Everest: The Other Side — Cinema Multisala Teatro Mendrisio">
 <meta property="og:description" content="Scheda del film in programma al Cinema Multisala Teatro di Mendrisio: trama, cast, trailer e orari degli spettacoli.">
-<meta property="og:image" content="https://cdn.18tickets.net/mendrisio/uploads/film/playbill/4458/5191a831-b83c-46a6-8a63-061a648515b2.jpg">
+<meta property="og:image" content="https://image.tmdb.org/t/p/w1280/ySbav9wRhnA1yGadMIpoQnLgTq6.jpg">
 <meta property="og:url" content="https://www.cinemamultisalateatro.ch/film-mwkkvrhs7gdb6plgybr.html">
 <link rel="canonical" href="https://www.cinemamultisalateatro.ch/film-mwkkvrhs7gdb6plgybr.html">
 
@@ -73,7 +73,7 @@
      desktop resta comunque sotto il testo, nella stessa colonna destra
      (grid-template-areas ripete "info" due volte in verticale per farla
      spanning) — su mobile invece va sotto la locandina, vedi media query */
-  .layout{display:grid;grid-template-columns:220px 1fr;grid-template-areas:"poster info" "poster gallery";gap:32px;}
+  .layout{display:grid;grid-template-columns:270px minmax(0,1fr);grid-template-areas:"poster info" "poster gallery";gap:32px 48px;}
   .poster-col{grid-area:poster;}
   .info-col{grid-area:info;}
   .gallery-col{grid-area:gallery;}
@@ -109,12 +109,12 @@
      riquadro per ogni orario di quel giorno (solo ora+sala) — niente più
      giorno/data ripetuti su ogni box, niente separatore tra un giorno e
      l'altro: lo fa già il bordo della card */
-  /* Colonna stretta (220px, a fianco della locandina): due card per riga
+  /* Colonna stretta (270px, a fianco della locandina): due card per riga
      invece di una, con gli orari di quel giorno impilati dentro invece
      che affiancati — sfrutta meglio la larghezza della colonna. Su
      mobile (colonna piena larghezza pagina) si torna alle card affiancate
      "a pacchetto" (flex-wrap, non più a griglia fissa), vedi media query */
-  .days-list{display:grid;grid-template-columns:repeat(2,1fr);align-items:start;gap:12px;}
+  .days-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:12px;}
   /* Il badge sporge sopra il bordo della card (top:-8px): con righe
      ravvicinate rischia di toccare la riga sopra — solo le card con
      badge guadagnano un filo di margine in più, le altre restano invariate */
@@ -236,7 +236,7 @@
 
 <div id="root">
     <div class="hero">
-      <img src="https://cdn.18tickets.net/mendrisio/uploads/film/playbill/4458/5191a831-b83c-46a6-8a63-061a648515b2.jpg" alt="Everest: The Other Side">
+      <img src="https://image.tmdb.org/t/p/w1280/ySbav9wRhnA1yGadMIpoQnLgTq6.jpg" alt="Everest: The Other Side">
       <div class="scrim"></div>
       <div class="hero-content">
         <div class="title">Everest: The Other Side</div>
@@ -263,7 +263,7 @@
       <a class="sp-cta-btn" href="prenota-sala-privata.html?pacchetto=1&amp;filmId=mwkkvrhs7gdb6plgybr">Lo prenoto in sala privata →</a>
     </div>
         </div>
-        <div class="gallery-col"><h2>Foto</h2><div class="gallery"><img src="https://cdn.18tickets.net/mendrisio/uploads/film/playbill/4458/5191a831-b83c-46a6-8a63-061a648515b2.jpg" alt="" loading="lazy" onclick="openLightbox('https://cdn.18tickets.net/mendrisio/uploads/film/playbill/4458/5191a831-b83c-46a6-8a63-061a648515b2.jpg')"><img src="https://image.tmdb.org/t/p/w300/ySbav9wRhnA1yGadMIpoQnLgTq6.jpg" alt="" loading="lazy" onclick="openLightbox('https://image.tmdb.org/t/p/w1280/ySbav9wRhnA1yGadMIpoQnLgTq6.jpg')"><img src="https://image.tmdb.org/t/p/w300/mBvye0TDGCsM57bY3r6GRKSxA0X.jpg" alt="" loading="lazy" onclick="openLightbox('https://image.tmdb.org/t/p/w1280/mBvye0TDGCsM57bY3r6GRKSxA0X.jpg')"><img src="https://image.tmdb.org/t/p/w300/CGleJ9McFR8bgmomSloQgsGXm1.jpg" alt="" loading="lazy" onclick="openLightbox('https://image.tmdb.org/t/p/w1280/CGleJ9McFR8bgmomSloQgsGXm1.jpg')"><img src="https://image.tmdb.org/t/p/w300/puigRDD4deUvHTi6rBP7reSgHn5.jpg" alt="" loading="lazy" onclick="openLightbox('https://image.tmdb.org/t/p/w1280/puigRDD4deUvHTi6rBP7reSgHn5.jpg')"><img src="https://image.tmdb.org/t/p/w300/4uF7xItTAByPOTNeYvy7Q4Qwyxx.jpg" alt="" loading="lazy" onclick="openLightbox('https://image.tmdb.org/t/p/w1280/4uF7xItTAByPOTNeYvy7Q4Qwyxx.jpg')"><img src="https://image.tmdb.org/t/p/w300/gjg95Hjxc1rVxTj19EGClmB0w3a.jpg" alt="" loading="lazy" onclick="openLightbox('https://image.tmdb.org/t/p/w1280/gjg95Hjxc1rVxTj19EGClmB0w3a.jpg')"></div></div>
+        <div class="gallery-col"><h2>Foto</h2><div class="gallery"><img src="https://cdn.18tickets.net/mendrisio/uploads/film/playbill/4458/5191a831-b83c-46a6-8a63-061a648515b2.jpg" alt="" loading="lazy" onclick="openLightbox('https://cdn.18tickets.net/mendrisio/uploads/film/playbill/4458/5191a831-b83c-46a6-8a63-061a648515b2.jpg')"><img src="https://image.tmdb.org/t/p/w300/ySbav9wRhnA1yGadMIpoQnLgTq6.jpg" alt="" loading="lazy" onclick="openLightbox('https://image.tmdb.org/t/p/w1280/ySbav9wRhnA1yGadMIpoQnLgTq6.jpg')"><img src="https://image.tmdb.org/t/p/w300/ySbav9wRhnA1yGadMIpoQnLgTq6.jpg" alt="" loading="lazy" onclick="openLightbox('https://image.tmdb.org/t/p/w1280/ySbav9wRhnA1yGadMIpoQnLgTq6.jpg')"><img src="https://image.tmdb.org/t/p/w300/mBvye0TDGCsM57bY3r6GRKSxA0X.jpg" alt="" loading="lazy" onclick="openLightbox('https://image.tmdb.org/t/p/w1280/mBvye0TDGCsM57bY3r6GRKSxA0X.jpg')"><img src="https://image.tmdb.org/t/p/w300/CGleJ9McFR8bgmomSloQgsGXm1.jpg" alt="" loading="lazy" onclick="openLightbox('https://image.tmdb.org/t/p/w1280/CGleJ9McFR8bgmomSloQgsGXm1.jpg')"><img src="https://image.tmdb.org/t/p/w300/puigRDD4deUvHTi6rBP7reSgHn5.jpg" alt="" loading="lazy" onclick="openLightbox('https://image.tmdb.org/t/p/w1280/puigRDD4deUvHTi6rBP7reSgHn5.jpg')"><img src="https://image.tmdb.org/t/p/w300/4uF7xItTAByPOTNeYvy7Q4Qwyxx.jpg" alt="" loading="lazy" onclick="openLightbox('https://image.tmdb.org/t/p/w1280/4uF7xItTAByPOTNeYvy7Q4Qwyxx.jpg')"></div></div>
       </div>
     </main></div>
 

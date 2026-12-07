@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#050505">
-<title>Cocomelon: the movie — Cinema Multisala Teatro Mendrisio</title>
+<title>CoComelon: il film — Cinema Multisala Teatro Mendrisio</title>
 <meta name="description" content="Il film segue JJ (Connor Esterson), alle prese con la più grande avventura della sua vita: il primo giorno di scuola. Ma quando scopre che il suo inseparabile…">
 <meta property="og:type" content="video.movie">
-<meta property="og:title" content="Cocomelon: the movie — Cinema Multisala Teatro Mendrisio">
+<meta property="og:title" content="CoComelon: il film — Cinema Multisala Teatro Mendrisio">
 <meta property="og:description" content="Il film segue JJ (Connor Esterson), alle prese con la più grande avventura della sua vita: il primo giorno di scuola. Ma quando scopre che il suo inseparabile…">
-<meta property="og:image" content="https://image.tmdb.org/t/p/w1280/5poP982Y3huFTkjJsJAq6MBQs5k.jpg">
+<meta property="og:image" content="https://image.tmdb.org/t/p/w1280/oCA7LAtyVcrHbGs0LrKbomuRSk0.jpg">
 <meta property="og:url" content="https://www.cinemamultisalateatro.ch/film-mngb3pe4cyeeke27la4.html">
 <link rel="canonical" href="https://www.cinemamultisalateatro.ch/film-mngb3pe4cyeeke27la4.html">
 
@@ -73,7 +73,7 @@
      desktop resta comunque sotto il testo, nella stessa colonna destra
      (grid-template-areas ripete "info" due volte in verticale per farla
      spanning) — su mobile invece va sotto la locandina, vedi media query */
-  .layout{display:grid;grid-template-columns:220px 1fr;grid-template-areas:"poster info" "poster gallery";gap:32px;}
+  .layout{display:grid;grid-template-columns:270px minmax(0,1fr);grid-template-areas:"poster info" "poster gallery";gap:32px 48px;}
   .poster-col{grid-area:poster;}
   .info-col{grid-area:info;}
   .gallery-col{grid-area:gallery;}
@@ -109,12 +109,12 @@
      riquadro per ogni orario di quel giorno (solo ora+sala) — niente più
      giorno/data ripetuti su ogni box, niente separatore tra un giorno e
      l'altro: lo fa già il bordo della card */
-  /* Colonna stretta (220px, a fianco della locandina): due card per riga
+  /* Colonna stretta (270px, a fianco della locandina): due card per riga
      invece di una, con gli orari di quel giorno impilati dentro invece
      che affiancati — sfrutta meglio la larghezza della colonna. Su
      mobile (colonna piena larghezza pagina) si torna alle card affiancate
      "a pacchetto" (flex-wrap, non più a griglia fissa), vedi media query */
-  .days-list{display:grid;grid-template-columns:repeat(2,1fr);align-items:start;gap:12px;}
+  .days-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:12px;}
   /* Il badge sporge sopra il bordo della card (top:-8px): con righe
      ravvicinate rischia di toccare la riga sopra — solo le card con
      badge guadagnano un filo di margine in più, le altre restano invariate */
@@ -236,11 +236,11 @@
 
 <div id="root">
     <div class="hero">
-      <img src="https://image.tmdb.org/t/p/w1280/5poP982Y3huFTkjJsJAq6MBQs5k.jpg" alt="Cocomelon: the movie">
+      <img src="https://image.tmdb.org/t/p/w1280/oCA7LAtyVcrHbGs0LrKbomuRSk0.jpg" alt="CoComelon: il film">
       <div class="scrim"></div>
       <div class="hero-content">
-        <div class="title">Cocomelon: the movie</div>
-        <div class="meta"><span>1h40</span></div>
+        <div class="title">CoComelon: il film</div>
+        <div class="meta"><span>1h40</span><span>ITA</span></div>
       </div>
     </div>
     <main>
@@ -248,7 +248,7 @@
         <div class="poster-col">
           <h2>Data di uscita</h2><div class="release-date">24 marzo 2027</div><p class="release-note">Gli orari degli spettacoli verranno pubblicati Lunedì 22 marzo alle ore 12:30.</p>
           <div class="poster-inner">
-            <img src="https://cdn.18tickets.net/mendrisio/uploads/film/playbill/4241/d1b15d41-0b92-48d3-ad4d-fe5aff3beffc.jpg" alt="Cocomelon: the movie">
+            <img src="https://image.tmdb.org/t/p/w500/aLhiezr2x8zAVr8dJcGUW7GL08G.jpg" alt="CoComelon: il film">
             
           </div>
         </div>
@@ -259,11 +259,11 @@
           <h2>Trailer</h2><div class="trailer-wrap"><iframe src="https://www.youtube.com/embed/Y4hKRUFHpPs" title="Trailer" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture" allowfullscreen="" loading="lazy"></iframe></div>
           
     <div class="sp-cta">
-      <p class="sp-cta-text">Ti piacerebbe guardare <strong>Cocomelon: the movie</strong> in sala privata con i tuoi amici o colleghi?</p>
+      <p class="sp-cta-text">Ti piacerebbe guardare <strong>CoComelon: il film</strong> in sala privata con i tuoi amici o colleghi?</p>
       <a class="sp-cta-btn" href="prenota-sala-privata.html?pacchetto=1&amp;filmId=mngb3pe4cyeeke27la4">Lo prenoto in sala privata →</a>
     </div>
         </div>
-        <div class="gallery-col"><h2>Foto</h2><div class="gallery"><img src="https://cdn.18tickets.net/mendrisio/uploads/film/playbill/4241/d1b15d41-0b92-48d3-ad4d-fe5aff3beffc.jpg" alt="" loading="lazy" onclick="openLightbox('https://cdn.18tickets.net/mendrisio/uploads/film/playbill/4241/d1b15d41-0b92-48d3-ad4d-fe5aff3beffc.jpg')"><img src="https://image.tmdb.org/t/p/w300/5poP982Y3huFTkjJsJAq6MBQs5k.jpg" alt="" loading="lazy" onclick="openLightbox('https://image.tmdb.org/t/p/w1280/5poP982Y3huFTkjJsJAq6MBQs5k.jpg')"><img src="https://image.tmdb.org/t/p/w300/duNdRviCg1ECdFvko3Xt9erdkzA.jpg" alt="" loading="lazy" onclick="openLightbox('https://image.tmdb.org/t/p/w1280/duNdRviCg1ECdFvko3Xt9erdkzA.jpg')"><img src="https://image.tmdb.org/t/p/w300/ofvJC6K9gYOLRj52A8Pd1yvcI2P.jpg" alt="" loading="lazy" onclick="openLightbox('https://image.tmdb.org/t/p/w1280/ofvJC6K9gYOLRj52A8Pd1yvcI2P.jpg')"><img src="https://image.tmdb.org/t/p/w300/fjLFbfay5SfILVkIGVGpJx1EQ7K.jpg" alt="" loading="lazy" onclick="openLightbox('https://image.tmdb.org/t/p/w1280/fjLFbfay5SfILVkIGVGpJx1EQ7K.jpg')"><img src="https://image.tmdb.org/t/p/w300/5tWsoLj3zXkjfxr7hYziL8sIO3G.jpg" alt="" loading="lazy" onclick="openLightbox('https://image.tmdb.org/t/p/w1280/5tWsoLj3zXkjfxr7hYziL8sIO3G.jpg')"><img src="https://image.tmdb.org/t/p/w300/mgr6MMEKSFTA1YAjjZwbLjaO4AW.jpg" alt="" loading="lazy" onclick="openLightbox('https://image.tmdb.org/t/p/w1280/mgr6MMEKSFTA1YAjjZwbLjaO4AW.jpg')"></div></div>
+        <div class="gallery-col"><h2>Foto</h2><div class="gallery"><img src="https://image.tmdb.org/t/p/w300/aLhiezr2x8zAVr8dJcGUW7GL08G.jpg" alt="" loading="lazy" onclick="openLightbox('https://image.tmdb.org/t/p/w1280/aLhiezr2x8zAVr8dJcGUW7GL08G.jpg')"><img src="https://image.tmdb.org/t/p/w300/oCA7LAtyVcrHbGs0LrKbomuRSk0.jpg" alt="" loading="lazy" onclick="openLightbox('https://image.tmdb.org/t/p/w1280/oCA7LAtyVcrHbGs0LrKbomuRSk0.jpg')"><img src="https://image.tmdb.org/t/p/w300/duNdRviCg1ECdFvko3Xt9erdkzA.jpg" alt="" loading="lazy" onclick="openLightbox('https://image.tmdb.org/t/p/w1280/duNdRviCg1ECdFvko3Xt9erdkzA.jpg')"><img src="https://image.tmdb.org/t/p/w300/ofvJC6K9gYOLRj52A8Pd1yvcI2P.jpg" alt="" loading="lazy" onclick="openLightbox('https://image.tmdb.org/t/p/w1280/ofvJC6K9gYOLRj52A8Pd1yvcI2P.jpg')"><img src="https://image.tmdb.org/t/p/w300/fjLFbfay5SfILVkIGVGpJx1EQ7K.jpg" alt="" loading="lazy" onclick="openLightbox('https://image.tmdb.org/t/p/w1280/fjLFbfay5SfILVkIGVGpJx1EQ7K.jpg')"><img src="https://image.tmdb.org/t/p/w300/5tWsoLj3zXkjfxr7hYziL8sIO3G.jpg" alt="" loading="lazy" onclick="openLightbox('https://image.tmdb.org/t/p/w1280/5tWsoLj3zXkjfxr7hYziL8sIO3G.jpg')"><img src="https://image.tmdb.org/t/p/w300/mgr6MMEKSFTA1YAjjZwbLjaO4AW.jpg" alt="" loading="lazy" onclick="openLightbox('https://image.tmdb.org/t/p/w1280/mgr6MMEKSFTA1YAjjZwbLjaO4AW.jpg')"></div></div>
       </div>
     </main></div>
 

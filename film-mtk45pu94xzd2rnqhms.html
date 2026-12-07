@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#050505">
-<title>Narnia: The Magician&#39;s Nephew — Cinema Multisala Teatro Mendrisio</title>
+<title>Narnia: Il nipote del mago — Cinema Multisala Teatro Mendrisio</title>
 <meta name="description" content="Scheda del film in programma al Cinema Multisala Teatro di Mendrisio: trama, cast, trailer e orari degli spettacoli.">
 <meta property="og:type" content="video.movie">
-<meta property="og:title" content="Narnia: The Magician&#39;s Nephew — Cinema Multisala Teatro Mendrisio">
+<meta property="og:title" content="Narnia: Il nipote del mago — Cinema Multisala Teatro Mendrisio">
 <meta property="og:description" content="Scheda del film in programma al Cinema Multisala Teatro di Mendrisio: trama, cast, trailer e orari degli spettacoli.">
-<meta property="og:image" content="https://image.tmdb.org/t/p/w1280/iE8LbLDzJDOeoAcDRCNw07UbdjZ.jpg">
+<meta property="og:image" content="https://image.tmdb.org/t/p/w1280/irNUYAiBGdnr1ZF0ISjI63GJCO2.jpg">
 <meta property="og:url" content="https://www.cinemamultisalateatro.ch/film-mtk45pu94xzd2rnqhms.html">
 <link rel="canonical" href="https://www.cinemamultisalateatro.ch/film-mtk45pu94xzd2rnqhms.html">
 
@@ -73,7 +73,7 @@
      desktop resta comunque sotto il testo, nella stessa colonna destra
      (grid-template-areas ripete "info" due volte in verticale per farla
      spanning) — su mobile invece va sotto la locandina, vedi media query */
-  .layout{display:grid;grid-template-columns:220px 1fr;grid-template-areas:"poster info" "poster gallery";gap:32px;}
+  .layout{display:grid;grid-template-columns:270px minmax(0,1fr);grid-template-areas:"poster info" "poster gallery";gap:32px 48px;}
   .poster-col{grid-area:poster;}
   .info-col{grid-area:info;}
   .gallery-col{grid-area:gallery;}
@@ -109,12 +109,12 @@
      riquadro per ogni orario di quel giorno (solo ora+sala) — niente più
      giorno/data ripetuti su ogni box, niente separatore tra un giorno e
      l'altro: lo fa già il bordo della card */
-  /* Colonna stretta (220px, a fianco della locandina): due card per riga
+  /* Colonna stretta (270px, a fianco della locandina): due card per riga
      invece di una, con gli orari di quel giorno impilati dentro invece
      che affiancati — sfrutta meglio la larghezza della colonna. Su
      mobile (colonna piena larghezza pagina) si torna alle card affiancate
      "a pacchetto" (flex-wrap, non più a griglia fissa), vedi media query */
-  .days-list{display:grid;grid-template-columns:repeat(2,1fr);align-items:start;gap:12px;}
+  .days-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:12px;}
   /* Il badge sporge sopra il bordo della card (top:-8px): con righe
      ravvicinate rischia di toccare la riga sopra — solo le card con
      badge guadagnano un filo di margine in più, le altre restano invariate */
@@ -236,10 +236,10 @@
 
 <div id="root">
     <div class="hero">
-      <img src="https://image.tmdb.org/t/p/w1280/iE8LbLDzJDOeoAcDRCNw07UbdjZ.jpg" alt="Narnia: The Magician's Nephew">
+      <img src="https://image.tmdb.org/t/p/w1280/irNUYAiBGdnr1ZF0ISjI63GJCO2.jpg" alt="Narnia: Il nipote del mago">
       <div class="scrim"></div>
       <div class="hero-content">
-        <div class="title">Narnia: The Magician's Nephew</div>
+        <div class="title">Narnia: Il nipote del mago</div>
         <div class="meta"><span>ITA</span></div>
       </div>
     </div>
@@ -248,7 +248,7 @@
         <div class="poster-col">
           <h2>Data di uscita</h2><div class="release-date">11 febbraio 2027</div><p class="release-note">Gli orari degli spettacoli verranno pubblicati Lunedì 8 febbraio alle ore 12:30.</p>
           <div class="poster-inner">
-            <img src="https://image.tmdb.org/t/p/w500/tbM14wojqTR5iJSXpSAgfsTVXW1.jpg" alt="Narnia: The Magician's Nephew">
+            <img src="https://image.tmdb.org/t/p/w500/yrqR0qquy4JOfqZCsFJV7vJoOSh.jpg" alt="Narnia: Il nipote del mago">
             
           </div>
         </div>
@@ -260,11 +260,11 @@
           
           
     <div class="sp-cta">
-      <p class="sp-cta-text">Ti piacerebbe guardare <strong>Narnia: The Magician's Nephew</strong> in sala privata con i tuoi amici o colleghi?</p>
+      <p class="sp-cta-text">Ti piacerebbe guardare <strong>Narnia: Il nipote del mago</strong> in sala privata con i tuoi amici o colleghi?</p>
       <a class="sp-cta-btn" href="prenota-sala-privata.html?pacchetto=1&amp;filmId=mtk45pu94xzd2rnqhms">Lo prenoto in sala privata →</a>
     </div>
         </div>
-        <div class="gallery-col"><h2>Foto</h2><div class="gallery"><img src="https://image.tmdb.org/t/p/w300/tbM14wojqTR5iJSXpSAgfsTVXW1.jpg" alt="" loading="lazy" onclick="openLightbox('https://image.tmdb.org/t/p/w1280/tbM14wojqTR5iJSXpSAgfsTVXW1.jpg')"><img src="https://image.tmdb.org/t/p/w300/iE8LbLDzJDOeoAcDRCNw07UbdjZ.jpg" alt="" loading="lazy" onclick="openLightbox('https://image.tmdb.org/t/p/w1280/iE8LbLDzJDOeoAcDRCNw07UbdjZ.jpg')"><img src="https://image.tmdb.org/t/p/w300/eD2VBt8m2O4I84kAPp9ChAzhCTN.jpg" alt="" loading="lazy" onclick="openLightbox('https://image.tmdb.org/t/p/w1280/eD2VBt8m2O4I84kAPp9ChAzhCTN.jpg')"><img src="https://image.tmdb.org/t/p/w300/gQvnOr5S9isMrrV97RtxXZlresC.jpg" alt="" loading="lazy" onclick="openLightbox('https://image.tmdb.org/t/p/w1280/gQvnOr5S9isMrrV97RtxXZlresC.jpg')"><img src="https://image.tmdb.org/t/p/w300/iE8LbLDzJDOeoAcDRCNw07UbdjZ.jpg" alt="" loading="lazy" onclick="openLightbox('https://image.tmdb.org/t/p/w1280/iE8LbLDzJDOeoAcDRCNw07UbdjZ.jpg')"><img src="https://image.tmdb.org/t/p/w300/j0rGMOFBEqLgbESDinmYfzq4yl1.jpg" alt="" loading="lazy" onclick="openLightbox('https://image.tmdb.org/t/p/w1280/j0rGMOFBEqLgbESDinmYfzq4yl1.jpg')"><img src="https://image.tmdb.org/t/p/w300/ioGlZohe3jmaH2TSmSWJVRjHoMT.jpg" alt="" loading="lazy" onclick="openLightbox('https://image.tmdb.org/t/p/w1280/ioGlZohe3jmaH2TSmSWJVRjHoMT.jpg')"></div></div>
+        <div class="gallery-col"><h2>Foto</h2><div class="gallery"><img src="https://image.tmdb.org/t/p/w300/yrqR0qquy4JOfqZCsFJV7vJoOSh.jpg" alt="" loading="lazy" onclick="openLightbox('https://image.tmdb.org/t/p/w1280/yrqR0qquy4JOfqZCsFJV7vJoOSh.jpg')"><img src="https://image.tmdb.org/t/p/w300/irNUYAiBGdnr1ZF0ISjI63GJCO2.jpg" alt="" loading="lazy" onclick="openLightbox('https://image.tmdb.org/t/p/w1280/irNUYAiBGdnr1ZF0ISjI63GJCO2.jpg')"><img src="https://image.tmdb.org/t/p/w300/eD2VBt8m2O4I84kAPp9ChAzhCTN.jpg" alt="" loading="lazy" onclick="openLightbox('https://image.tmdb.org/t/p/w1280/eD2VBt8m2O4I84kAPp9ChAzhCTN.jpg')"><img src="https://image.tmdb.org/t/p/w300/gQvnOr5S9isMrrV97RtxXZlresC.jpg" alt="" loading="lazy" onclick="openLightbox('https://image.tmdb.org/t/p/w1280/gQvnOr5S9isMrrV97RtxXZlresC.jpg')"><img src="https://image.tmdb.org/t/p/w300/iE8LbLDzJDOeoAcDRCNw07UbdjZ.jpg" alt="" loading="lazy" onclick="openLightbox('https://image.tmdb.org/t/p/w1280/iE8LbLDzJDOeoAcDRCNw07UbdjZ.jpg')"><img src="https://image.tmdb.org/t/p/w300/j0rGMOFBEqLgbESDinmYfzq4yl1.jpg" alt="" loading="lazy" onclick="openLightbox('https://image.tmdb.org/t/p/w1280/j0rGMOFBEqLgbESDinmYfzq4yl1.jpg')"><img src="https://image.tmdb.org/t/p/w300/ioGlZohe3jmaH2TSmSWJVRjHoMT.jpg" alt="" loading="lazy" onclick="openLightbox('https://image.tmdb.org/t/p/w1280/ioGlZohe3jmaH2TSmSWJVRjHoMT.jpg')"></div></div>
       </div>
     </main></div>
 

@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#050505">
 <title>Dune: Parte 3 — Cinema Multisala Teatro Mendrisio</title>
-<meta name="description" content="Paul Atreides è diventato Imperatore dell’universo. Ma il suo dominio è minacciato dai numerosi nemici e pur avendo previsto questo futuro, Paul lo considera i…">
+<meta name="description" content="Dopo aver accettato il ruolo messianico di Lisan al-Gaib, Muad&#39;dib - erede di un potere inimmaginabile e un tempo noto come Paul Atreides - si impegna per port…">
 <meta property="og:type" content="video.movie">
 <meta property="og:title" content="Dune: Parte 3 — Cinema Multisala Teatro Mendrisio">
-<meta property="og:description" content="Paul Atreides è diventato Imperatore dell’universo. Ma il suo dominio è minacciato dai numerosi nemici e pur avendo previsto questo futuro, Paul lo considera i…">
+<meta property="og:description" content="Dopo aver accettato il ruolo messianico di Lisan al-Gaib, Muad&#39;dib - erede di un potere inimmaginabile e un tempo noto come Paul Atreides - si impegna per port…">
 <meta property="og:image" content="https://image.tmdb.org/t/p/w1280/i5E9H7Ik0u61ylDDTbmUpTL3Yw.jpg">
 <meta property="og:url" content="https://www.cinemamultisalateatro.ch/film-mngb3pagpj9g6fg8oph.html">
 <link rel="canonical" href="https://www.cinemamultisalateatro.ch/film-mngb3pagpj9g6fg8oph.html">
@@ -73,7 +73,7 @@
      desktop resta comunque sotto il testo, nella stessa colonna destra
      (grid-template-areas ripete "info" due volte in verticale per farla
      spanning) — su mobile invece va sotto la locandina, vedi media query */
-  .layout{display:grid;grid-template-columns:220px 1fr;grid-template-areas:"poster info" "poster gallery";gap:32px;}
+  .layout{display:grid;grid-template-columns:270px minmax(0,1fr);grid-template-areas:"poster info" "poster gallery";gap:32px 48px;}
   .poster-col{grid-area:poster;}
   .info-col{grid-area:info;}
   .gallery-col{grid-area:gallery;}
@@ -109,12 +109,12 @@
      riquadro per ogni orario di quel giorno (solo ora+sala) — niente più
      giorno/data ripetuti su ogni box, niente separatore tra un giorno e
      l'altro: lo fa già il bordo della card */
-  /* Colonna stretta (220px, a fianco della locandina): due card per riga
+  /* Colonna stretta (270px, a fianco della locandina): due card per riga
      invece di una, con gli orari di quel giorno impilati dentro invece
      che affiancati — sfrutta meglio la larghezza della colonna. Su
      mobile (colonna piena larghezza pagina) si torna alle card affiancate
      "a pacchetto" (flex-wrap, non più a griglia fissa), vedi media query */
-  .days-list{display:grid;grid-template-columns:repeat(2,1fr);align-items:start;gap:12px;}
+  .days-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:12px;}
   /* Il badge sporge sopra il bordo della card (top:-8px): con righe
      ravvicinate rischia di toccare la riga sopra — solo le card con
      badge guadagnano un filo di margine in più, le altre restano invariate */
@@ -255,7 +255,7 @@
         <div class="info-col">
           <h2>Cast &amp; Crew</h2><div class="credits"><b>Regia:</b> Denis Villeneuve</div><div class="credits" style="margin-top:4px"><b>Cast:</b> Timothée Chalamet, Zendaya, Jason Momoa, Florence Pugh, Rebecca Ferguson, Isaach De Bankolé, Charlotte Rampling, Anya Taylor Joy, Robert Pattinson, Javier Bardem, Nakoa Wolf Momoa, Ida Brooke, Josh Brolin, Léa Seydoux</div>
           
-          <h2>Trama</h2><div class="plot">Paul Atreides è diventato Imperatore dell’universo. Ma il suo dominio è minacciato dai numerosi nemici e pur avendo previsto questo futuro, Paul lo considera il meno distruttivo possibile per l’umanità. Sposato con la principessa Irulan ma innamorato di Chani, Paul non riesce ad avere figli a causa </div>
+          <h2>Trama</h2><div class="plot">Dopo aver accettato il ruolo messianico di Lisan al-Gaib, Muad'dib - erede di un potere inimmaginabile e un tempo noto come Paul Atreides - si impegna per portare a compimento l'antica profezia e diventare l'essere supremo che regni fra gli esseri umani di tutto l'universo conosciuto.</div>
           <h2>Trailer</h2><div class="trailer-wrap"><iframe src="https://www.youtube.com/embed/KWIZ0cwSAeU" title="Trailer" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture" allowfullscreen="" loading="lazy"></iframe></div>
           
     <div class="sp-cta">
@@ -263,7 +263,7 @@
       <a class="sp-cta-btn" href="prenota-sala-privata.html?pacchetto=1&amp;filmId=mngb3pagpj9g6fg8oph">Lo prenoto in sala privata →</a>
     </div>
         </div>
-        <div class="gallery-col"><h2>Foto</h2><div class="gallery"><img src="https://cdn.18tickets.net/mendrisio/uploads/film/playbill/4236/39264ec7-3647-442e-b0ae-55d83d27df7b.jpg" alt="" loading="lazy" onclick="openLightbox('https://cdn.18tickets.net/mendrisio/uploads/film/playbill/4236/39264ec7-3647-442e-b0ae-55d83d27df7b.jpg')"><img src="https://image.tmdb.org/t/p/w300/i5E9H7Ik0u61ylDDTbmUpTL3Yw.jpg" alt="" loading="lazy" onclick="openLightbox('https://image.tmdb.org/t/p/w1280/i5E9H7Ik0u61ylDDTbmUpTL3Yw.jpg')"><img src="https://image.tmdb.org/t/p/w300/Ab0xvjvnZIbqKUItfX08jf1qH17.jpg" alt="" loading="lazy" onclick="openLightbox('https://image.tmdb.org/t/p/w1280/Ab0xvjvnZIbqKUItfX08jf1qH17.jpg')"><img src="https://image.tmdb.org/t/p/w300/7deeii8Q8JRNhlrDiNMhDU4mHgs.jpg" alt="" loading="lazy" onclick="openLightbox('https://image.tmdb.org/t/p/w1280/7deeii8Q8JRNhlrDiNMhDU4mHgs.jpg')"><img src="https://image.tmdb.org/t/p/w300/i5E9H7Ik0u61ylDDTbmUpTL3Yw.jpg" alt="" loading="lazy" onclick="openLightbox('https://image.tmdb.org/t/p/w1280/i5E9H7Ik0u61ylDDTbmUpTL3Yw.jpg')"><img src="https://image.tmdb.org/t/p/w300/bU206dN0ucfOFRK17OXabkdHKFC.jpg" alt="" loading="lazy" onclick="openLightbox('https://image.tmdb.org/t/p/w1280/bU206dN0ucfOFRK17OXabkdHKFC.jpg')"><img src="https://image.tmdb.org/t/p/w300/8SyOIiJhIzqX5frbD7m3i5K6a7U.jpg" alt="" loading="lazy" onclick="openLightbox('https://image.tmdb.org/t/p/w1280/8SyOIiJhIzqX5frbD7m3i5K6a7U.jpg')"></div></div>
+        <div class="gallery-col"><h2>Foto</h2><div class="gallery"><img src="https://cdn.18tickets.net/mendrisio/uploads/film/playbill/4236/39264ec7-3647-442e-b0ae-55d83d27df7b.jpg" alt="" loading="lazy" onclick="openLightbox('https://cdn.18tickets.net/mendrisio/uploads/film/playbill/4236/39264ec7-3647-442e-b0ae-55d83d27df7b.jpg')"><img src="https://image.tmdb.org/t/p/w300/i5E9H7Ik0u61ylDDTbmUpTL3Yw.jpg" alt="" loading="lazy" onclick="openLightbox('https://image.tmdb.org/t/p/w1280/i5E9H7Ik0u61ylDDTbmUpTL3Yw.jpg')"><img src="https://image.tmdb.org/t/p/w300/Ab0xvjvnZIbqKUItfX08jf1qH17.jpg" alt="" loading="lazy" onclick="openLightbox('https://image.tmdb.org/t/p/w1280/Ab0xvjvnZIbqKUItfX08jf1qH17.jpg')"><img src="https://image.tmdb.org/t/p/w300/7deeii8Q8JRNhlrDiNMhDU4mHgs.jpg" alt="" loading="lazy" onclick="openLightbox('https://image.tmdb.org/t/p/w1280/7deeii8Q8JRNhlrDiNMhDU4mHgs.jpg')"><img src="https://image.tmdb.org/t/p/w300/g9NhPUTF0rq3M7Ulr9bJNij34kg.jpg" alt="" loading="lazy" onclick="openLightbox('https://image.tmdb.org/t/p/w1280/g9NhPUTF0rq3M7Ulr9bJNij34kg.jpg')"><img src="https://image.tmdb.org/t/p/w300/i5E9H7Ik0u61ylDDTbmUpTL3Yw.jpg" alt="" loading="lazy" onclick="openLightbox('https://image.tmdb.org/t/p/w1280/i5E9H7Ik0u61ylDDTbmUpTL3Yw.jpg')"><img src="https://image.tmdb.org/t/p/w300/bU206dN0ucfOFRK17OXabkdHKFC.jpg" alt="" loading="lazy" onclick="openLightbox('https://image.tmdb.org/t/p/w1280/bU206dN0ucfOFRK17OXabkdHKFC.jpg')"></div></div>
       </div>
     </main></div>
 

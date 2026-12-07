@@ -73,7 +73,7 @@
      desktop resta comunque sotto il testo, nella stessa colonna destra
      (grid-template-areas ripete "info" due volte in verticale per farla
      spanning) — su mobile invece va sotto la locandina, vedi media query */
-  .layout{display:grid;grid-template-columns:220px 1fr;grid-template-areas:"poster info" "poster gallery";gap:32px;}
+  .layout{display:grid;grid-template-columns:270px minmax(0,1fr);grid-template-areas:"poster info" "poster gallery";gap:32px 48px;}
   .poster-col{grid-area:poster;}
   .info-col{grid-area:info;}
   .gallery-col{grid-area:gallery;}
@@ -109,12 +109,12 @@
      riquadro per ogni orario di quel giorno (solo ora+sala) — niente più
      giorno/data ripetuti su ogni box, niente separatore tra un giorno e
      l'altro: lo fa già il bordo della card */
-  /* Colonna stretta (220px, a fianco della locandina): due card per riga
+  /* Colonna stretta (270px, a fianco della locandina): due card per riga
      invece di una, con gli orari di quel giorno impilati dentro invece
      che affiancati — sfrutta meglio la larghezza della colonna. Su
      mobile (colonna piena larghezza pagina) si torna alle card affiancate
      "a pacchetto" (flex-wrap, non più a griglia fissa), vedi media query */
-  .days-list{display:grid;grid-template-columns:repeat(2,1fr);align-items:start;gap:12px;}
+  .days-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:12px;}
   /* Il badge sporge sopra il bordo della card (top:-8px): con righe
      ravvicinate rischia di toccare la riga sopra — solo le card con
      badge guadagnano un filo di margine in più, le altre restano invariate */
@@ -246,7 +246,7 @@
     <main>
       <div class="layout">
         <div class="poster-col">
-          <h2>Prossimi spettacoli</h2><div class="days-list"><div class="day-card"><div class="day-card-head"><span class="dc-day">Martedì</span><span class="dc-date">08/12</span></div><div class="day-card-times"><a class="dc-time" href="https://multisala.mendrisiocinema.ch/film/wild-horse-nine_2026/52953#sala" target="_blank" rel="noopener">18:25<span class="dc-sala">Teatro</span></a></div></div></div>
+          <h2>Prossimi spettacoli</h2><div class="days-list"><div class="day-card"><div class="day-card-head"><span class="dc-day">Martedì</span><span class="dc-date">08/12</span></div><div class="day-card-times"><a class="dc-time" href="https://multisala.mendrisiocinema.ch/film/wild-horse-nine_2026/52953#sala" target="_blank" rel="noopener">18:25<span class="dc-sala">Teatro</span></a></div></div><div class="day-card"><div class="day-card-head"><span class="dc-day">Venerdì</span><span class="dc-date">11/12</span></div><div class="day-card-times"><a class="dc-time" href="https://mendrisiocinema.ch/film/4336" target="_blank" rel="noopener">20:30<span class="dc-sala">Mignon</span></a></div></div><div class="day-card"><div class="day-card-head"><span class="dc-day">Sabato</span><span class="dc-date">12/12</span></div><div class="day-card-times"><a class="dc-time" href="https://mendrisiocinema.ch/film/4336" target="_blank" rel="noopener">20:45<span class="dc-sala">Mignon</span></a></div></div><div class="day-card"><div class="day-card-head"><span class="dc-day">Domenica</span><span class="dc-date">13/12</span></div><div class="day-card-times"><a class="dc-time" href="https://mendrisiocinema.ch/film/4336" target="_blank" rel="noopener">18:25<span class="dc-sala">Teatro</span></a></div></div><div class="day-card"><div class="day-card-head"><span class="dc-day">Lunedì</span><span class="dc-date">14/12</span></div><div class="day-card-times"><a class="dc-time" href="https://mendrisiocinema.ch/film/4336" target="_blank" rel="noopener">20:40<span class="dc-sala">Mignon</span></a></div></div></div>
           <div class="poster-inner">
             <img src="https://cdn.18tickets.net/mendrisio/uploads/film/playbill/4336/1bffcf1d-0749-441a-8ae7-2ec8ee023e10.jpg" alt="Wild Horse Nine">
             <a class="book-btn" href="https://mendrisiocinema.ch/film/4336" target="_blank" rel="noopener">Acquista / Prenota</a>

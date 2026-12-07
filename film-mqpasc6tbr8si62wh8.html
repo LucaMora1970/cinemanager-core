@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#050505">
-<title>The Thomas Crown Affair — Cinema Multisala Teatro Mendrisio</title>
+<title>Il caso Thomas Crown — Cinema Multisala Teatro Mendrisio</title>
 <meta name="description" content="Un annoiato miliardario, Thomas Crown (Pierce Brosnam), per cercare nuove sfide, ruba da un museo un dipinto di Monet. Sulle sue tracce si metterà Catherine Ba…">
 <meta property="og:type" content="video.movie">
-<meta property="og:title" content="The Thomas Crown Affair — Cinema Multisala Teatro Mendrisio">
+<meta property="og:title" content="Il caso Thomas Crown — Cinema Multisala Teatro Mendrisio">
 <meta property="og:description" content="Un annoiato miliardario, Thomas Crown (Pierce Brosnam), per cercare nuove sfide, ruba da un museo un dipinto di Monet. Sulle sue tracce si metterà Catherine Ba…">
-<meta property="og:image" content="https://image.tmdb.org/t/p/w1280/iDGfPcu2CV66BCRk31uOcfB3IvU.jpg">
+<meta property="og:image" content="https://image.tmdb.org/t/p/w1280/bwOq9fZgTTVIhAjYYsrAdozWT3z.jpg">
 <meta property="og:url" content="https://www.cinemamultisalateatro.ch/film-mqpasc6tbr8si62wh8.html">
 <link rel="canonical" href="https://www.cinemamultisalateatro.ch/film-mqpasc6tbr8si62wh8.html">
 
@@ -73,7 +73,7 @@
      desktop resta comunque sotto il testo, nella stessa colonna destra
      (grid-template-areas ripete "info" due volte in verticale per farla
      spanning) — su mobile invece va sotto la locandina, vedi media query */
-  .layout{display:grid;grid-template-columns:220px 1fr;grid-template-areas:"poster info" "poster gallery";gap:32px;}
+  .layout{display:grid;grid-template-columns:270px minmax(0,1fr);grid-template-areas:"poster info" "poster gallery";gap:32px 48px;}
   .poster-col{grid-area:poster;}
   .info-col{grid-area:info;}
   .gallery-col{grid-area:gallery;}
@@ -109,12 +109,12 @@
      riquadro per ogni orario di quel giorno (solo ora+sala) — niente più
      giorno/data ripetuti su ogni box, niente separatore tra un giorno e
      l'altro: lo fa già il bordo della card */
-  /* Colonna stretta (220px, a fianco della locandina): due card per riga
+  /* Colonna stretta (270px, a fianco della locandina): due card per riga
      invece di una, con gli orari di quel giorno impilati dentro invece
      che affiancati — sfrutta meglio la larghezza della colonna. Su
      mobile (colonna piena larghezza pagina) si torna alle card affiancate
      "a pacchetto" (flex-wrap, non più a griglia fissa), vedi media query */
-  .days-list{display:grid;grid-template-columns:repeat(2,1fr);align-items:start;gap:12px;}
+  .days-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:12px;}
   /* Il badge sporge sopra il bordo della card (top:-8px): con righe
      ravvicinate rischia di toccare la riga sopra — solo le card con
      badge guadagnano un filo di margine in più, le altre restano invariate */
@@ -236,11 +236,11 @@
 
 <div id="root">
     <div class="hero">
-      <img src="https://image.tmdb.org/t/p/w1280/iDGfPcu2CV66BCRk31uOcfB3IvU.jpg" alt="The Thomas Crown Affair">
+      <img src="https://image.tmdb.org/t/p/w1280/bwOq9fZgTTVIhAjYYsrAdozWT3z.jpg" alt="Il caso Thomas Crown">
       <div class="scrim"></div>
       <div class="hero-content">
-        <div class="title">The Thomas Crown Affair</div>
-        <div class="meta"><span>1h53</span></div>
+        <div class="title">Il caso Thomas Crown</div>
+        <div class="meta"><span>1h53</span><span>ITA</span></div>
       </div>
     </div>
     <main>
@@ -248,7 +248,7 @@
         <div class="poster-col">
           <h2>Data di uscita</h2><div class="release-date">4 marzo 2027</div><p class="release-note">Gli orari degli spettacoli verranno pubblicati Lunedì 1 marzo alle ore 12:30.</p>
           <div class="poster-inner">
-            <img src="https://cdn.18tickets.net/mendrisio/uploads/film/playbill/4464/f2c10431-28b7-4aa3-ab7d-5940ddf590c5.jpg" alt="The Thomas Crown Affair">
+            <img src="https://cdn.18tickets.net/mendrisio/uploads/film/playbill/4464/f2c10431-28b7-4aa3-ab7d-5940ddf590c5.jpg" alt="Il caso Thomas Crown">
             
           </div>
         </div>
@@ -259,11 +259,11 @@
           <h2>Trailer</h2><div class="trailer-wrap"><iframe src="https://www.youtube.com/embed/fyd3QAt1fR8" title="Trailer" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture" allowfullscreen="" loading="lazy"></iframe></div>
           
     <div class="sp-cta">
-      <p class="sp-cta-text">Ti piacerebbe guardare <strong>The Thomas Crown Affair</strong> in sala privata con i tuoi amici o colleghi?</p>
+      <p class="sp-cta-text">Ti piacerebbe guardare <strong>Il caso Thomas Crown</strong> in sala privata con i tuoi amici o colleghi?</p>
       <a class="sp-cta-btn" href="prenota-sala-privata.html?pacchetto=1&amp;filmId=mqpasc6tbr8si62wh8">Lo prenoto in sala privata →</a>
     </div>
         </div>
-        <div class="gallery-col"><h2>Foto</h2><div class="gallery"><img src="https://cdn.18tickets.net/mendrisio/uploads/film/playbill/4464/f2c10431-28b7-4aa3-ab7d-5940ddf590c5.jpg" alt="" loading="lazy" onclick="openLightbox('https://cdn.18tickets.net/mendrisio/uploads/film/playbill/4464/f2c10431-28b7-4aa3-ab7d-5940ddf590c5.jpg')"><img src="https://image.tmdb.org/t/p/w300/iDGfPcu2CV66BCRk31uOcfB3IvU.jpg" alt="" loading="lazy" onclick="openLightbox('https://image.tmdb.org/t/p/w1280/iDGfPcu2CV66BCRk31uOcfB3IvU.jpg')"><img src="https://image.tmdb.org/t/p/w300/4IwoYgyFdBCELwCr9VmEH1u0wwF.jpg" alt="" loading="lazy" onclick="openLightbox('https://image.tmdb.org/t/p/w1280/4IwoYgyFdBCELwCr9VmEH1u0wwF.jpg')"><img src="https://image.tmdb.org/t/p/w300/ik1Sn6DSjAA1HAKK140i8CnpxlD.jpg" alt="" loading="lazy" onclick="openLightbox('https://image.tmdb.org/t/p/w1280/ik1Sn6DSjAA1HAKK140i8CnpxlD.jpg')"><img src="https://image.tmdb.org/t/p/w300/3LyFitPueUtagDiLTkB9rz3qHBd.jpg" alt="" loading="lazy" onclick="openLightbox('https://image.tmdb.org/t/p/w1280/3LyFitPueUtagDiLTkB9rz3qHBd.jpg')"><img src="https://image.tmdb.org/t/p/w300/aaiHF0aMm6mBYMhucP5fKMwqTRZ.jpg" alt="" loading="lazy" onclick="openLightbox('https://image.tmdb.org/t/p/w1280/aaiHF0aMm6mBYMhucP5fKMwqTRZ.jpg')"><img src="https://image.tmdb.org/t/p/w300/bxCvmLYDGpUpn5E3ZniqSYHyz8E.jpg" alt="" loading="lazy" onclick="openLightbox('https://image.tmdb.org/t/p/w1280/bxCvmLYDGpUpn5E3ZniqSYHyz8E.jpg')"></div></div>
+        <div class="gallery-col"><h2>Foto</h2><div class="gallery"><img src="https://cdn.18tickets.net/mendrisio/uploads/film/playbill/4464/f2c10431-28b7-4aa3-ab7d-5940ddf590c5.jpg" alt="" loading="lazy" onclick="openLightbox('https://cdn.18tickets.net/mendrisio/uploads/film/playbill/4464/f2c10431-28b7-4aa3-ab7d-5940ddf590c5.jpg')"><img src="https://image.tmdb.org/t/p/w300/bwOq9fZgTTVIhAjYYsrAdozWT3z.jpg" alt="" loading="lazy" onclick="openLightbox('https://image.tmdb.org/t/p/w1280/bwOq9fZgTTVIhAjYYsrAdozWT3z.jpg')"><img src="https://image.tmdb.org/t/p/w300/4IwoYgyFdBCELwCr9VmEH1u0wwF.jpg" alt="" loading="lazy" onclick="openLightbox('https://image.tmdb.org/t/p/w1280/4IwoYgyFdBCELwCr9VmEH1u0wwF.jpg')"><img src="https://image.tmdb.org/t/p/w300/ik1Sn6DSjAA1HAKK140i8CnpxlD.jpg" alt="" loading="lazy" onclick="openLightbox('https://image.tmdb.org/t/p/w1280/ik1Sn6DSjAA1HAKK140i8CnpxlD.jpg')"><img src="https://image.tmdb.org/t/p/w300/3LyFitPueUtagDiLTkB9rz3qHBd.jpg" alt="" loading="lazy" onclick="openLightbox('https://image.tmdb.org/t/p/w1280/3LyFitPueUtagDiLTkB9rz3qHBd.jpg')"><img src="https://image.tmdb.org/t/p/w300/aaiHF0aMm6mBYMhucP5fKMwqTRZ.jpg" alt="" loading="lazy" onclick="openLightbox('https://image.tmdb.org/t/p/w1280/aaiHF0aMm6mBYMhucP5fKMwqTRZ.jpg')"><img src="https://image.tmdb.org/t/p/w300/bxCvmLYDGpUpn5E3ZniqSYHyz8E.jpg" alt="" loading="lazy" onclick="openLightbox('https://image.tmdb.org/t/p/w1280/bxCvmLYDGpUpn5E3ZniqSYHyz8E.jpg')"></div></div>
       </div>
     </main></div>
 
