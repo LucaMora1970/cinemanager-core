@@ -8846,6 +8846,61 @@ function computeBookingItems(){
   return {items, books, richieste, filter, searchRaw, sort, today};
 }
 
+// Card di una prenotazione in sala (compleanno, privato, scolastica,
+// ricorrente): una riga per dato. Le CineTour Open Air hanno la loro card.
+const BOOK_ACCENT={compleanno:'#e84a4a',privato:'#22c55e',scolastica:'#38a8e8',ricorrente:'#b07cf0'};
+function bookCardHTML(b,o){
+  const esc=function(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});};
+  const hl=o.hl,today=o.today;
+  // Richiesta web da cui è nata la prenotazione (se c'è): ora di arrivo ed email
+  const req=(S.richieste||[]).find(function(x){return (b.richiestaId&&x.id===b.richiestaId)||x.bookingId===b.id;})||{};
+  const film=S.films.find(function(f){return f.id===(b.filmId||req.filmId);});
+  const accent=BOOK_ACCENT[b.type]||'#e84a4a';
+  const sid=salaId(b.sala);
+  const salaNome=sid&&SALE[sid]?SALE[sid].n:(b.sala||'');
+  const all=(b.dates||[]).slice().sort(function(x,y){return (x.date+x.start).localeCompare(y.date+y.start);});
+  const up=all.filter(function(d){return d.date>=today;});
+  const list=up.length?up:all;
+  const first=list[0];
+  const giorno=function(ds,opt){const t=new Date(ds+'T12:00:00').toLocaleDateString('it-IT',opt);return t.charAt(0).toUpperCase()+t.slice(1);};
+  const row=function(k,v){return v?'<div class="bkc-row"><span>'+k+'</span><b>'+v+'</b></div>':'';};
+  const proiez=b.type==='privato'?['priv','Privata']:(b.type==='compleanno'&&b.linkedShowId?['pub','Pubblica']:null);
+  // L'arrivo della richiesta vale solo per la data richiesta
+  const arrivo=first&&(!req.dataRichiesta||req.dataRichiesta===first.date)?(req.foyerOraArrivo||req.orarioArrivo||''):'';
+  const uTag=userTag(b.createdBy,b.updatedBy);
+  const tel=String(b.contact||'').replace(/[^0-9+]/g,'');
+  const isTel=tel.length>=8&&!/@/.test(b.contact);
+  let h='<div class="bkc" style="border-top-color:'+accent+'">';
+  h+='<div class="bkc-head"><div><div class="bkc-name" style="color:'+accent+'">'+hl(esc(b.name||'—'))+'</div><div class="bkc-type">'+esc(BOOK_TYPES[b.type]||b.type||'')+'</div></div>';
+  if(uTag)h+='<span class="bkc-tag" title="'+esc(b.updatedBy||b.createdBy||'')+'">'+esc(uTag)+'</span>';
+  h+='</div><div class="bkc-body">';
+  if(first)h+=row('Data',giorno(first.date,{weekday:'long',day:'numeric',month:'long',year:'numeric'}));
+  h+=row('Sala',hl(esc(salaNome)));
+  if(proiez)h+=row('Proiezione','<i class="bkc-pill '+proiez[0]+'">'+proiez[1]+'</i>');
+  h+=row('Numero persone',b.seats?esc(b.seats):'');
+  h+='<div class="bkc-sec">Dettagli</div>';
+  h+=row('Film',film?hl(esc(film.title)):'');
+  h+=row('Arrivo',esc(arrivo));
+  if(first)h+=row(film?'Inizio film':'Orario',esc(first.start||'')+(!film&&first.end?' → '+esc(first.end):''));
+  if(b.contact)h+=row('Telefono',isTel?'<a href="tel:'+tel+'">'+hl(esc(b.contact))+'</a>':hl(esc(b.contact)));
+  if(list.length>1){
+    h+='<div class="bkc-sec">Altre date</div>';
+    list.slice(1,8).forEach(function(d){h+=row(giorno(d.date,{weekday:'short',day:'2-digit',month:'2-digit'}),esc(d.start||'')+(d.end?' → '+esc(d.end):''));});
+    if(list.length>8)h+='<div class="bkc-more">+ altre '+(list.length-8)+' date</div>';
+  }
+  h+='</div>';
+  if(b.note||req.email){
+    const found=o.search&&String(b.note||'').toLowerCase().indexOf(o.search.toLowerCase())>=0;
+    h+='<details class="bkc-notes"'+(found?' open':'')+'><summary>Note e contatti</summary><div>'
+      +(req.email?'<a href="mailto:'+esc(req.email)+'">'+esc(req.email)+'</a>\n':'')+hl(esc(b.note||''))+'</div></details>';
+  }
+  if(o.canEdit){
+    h+='<div class="bkc-actions"><button class="btn bg" data-bid="'+b.id+'" onclick="editBook(this.dataset.bid)">✏ Modifica</button>'
+      +'<button class="btn bd bs" data-bid="'+b.id+'" onclick="delBook(this.dataset.bid)">✕ Elimina</button></div>';
+  }
+  return h+'</div>';
+}
+
 function renderBookings(){
   const w=document.getElementById('book-list');
   if(!w)return;
@@ -8958,7 +9013,7 @@ function renderBookings(){
     return out;
   }
 
-  let h='<div class="lfc-grid">';
+  let h='<div class="lfc-grid bkc-grid">';
   items.forEach(function(it){
     if(it.kind==='richiesta'){
       const r=it.raw;
@@ -8986,6 +9041,7 @@ function renderBookings(){
       return;
     }
     const b=it.raw;
+    if(b.type!=='openair'){h+=bookCardHTML(b,{hl:hl,today:today,search:searchRaw,canEdit:canEdit});return;}
     const allDates=b.dates||[];
     const upDates=allDates.filter(function(d){return d.date>=today;});
     const linkedFilm=b.filmId?S.films.find(function(f){return f.id===b.filmId;}):null;

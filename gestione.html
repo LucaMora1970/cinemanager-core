@@ -237,7 +237,28 @@ select option{background:var(--surf2);}
 
 /* list */
 /* lista card per film */
+.bkc{background:var(--surf);border:1px solid var(--bdr);border-top:3px solid var(--acc);border-radius:10px;display:flex;flex-direction:column;min-width:0;}
+.bkc-head{display:flex;justify-content:space-between;gap:8px;padding:12px 14px 10px;border-bottom:1px solid var(--bdr);}
+.bkc-name{font-family:var(--serif,serif);font-size:19px;font-weight:700;line-height:1.2;}
+.bkc-type{font-size:13px;color:var(--txt2);margin-top:2px;}
+.bkc-tag{align-self:flex-start;font-size:10px;font-weight:700;background:var(--surf2);border:1px solid var(--bdr);border-radius:5px;padding:3px 7px;}
+.bkc-body{padding:2px 14px 6px;}
+.bkc-row{display:grid;grid-template-columns:110px 1fr;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--bdr);font-size:13px;}
+.bkc-row span{color:var(--txt2);font-size:12px;font-weight:600;}
+.bkc-row b{font-weight:500;color:var(--txt);overflow-wrap:anywhere;}
+.bkc-row a{color:inherit;}
+.bkc-sec{font-size:13px;font-weight:700;color:var(--acc);padding:12px 0 2px;}
+.bkc-more{font-size:11px;color:var(--txt2);padding:5px 0;}
+.bkc-pill{font-style:normal;font-size:12px;font-weight:600;border:1px solid;border-radius:6px;padding:1px 9px;}
+.bkc-pill.priv{color:#1f9e5a;border-color:#1f9e5a;background:rgba(31,158,90,.1);}
+.bkc-pill.pub{color:#2f86c8;border-color:#2f86c8;background:rgba(47,134,200,.1);}
+.bkc-notes{margin:4px 14px 0;border:1px solid var(--bdr);border-radius:7px;font-size:12px;}
+.bkc-notes summary{cursor:pointer;padding:8px 11px;color:var(--txt2);font-weight:600;}
+.bkc-notes div{padding:0 11px 10px;white-space:pre-line;color:var(--txt);overflow-wrap:anywhere;}
+.bkc-actions{display:flex;gap:8px;margin-top:auto;padding:12px 14px;}
+.bkc-actions .btn:first-child{flex:1;justify-content:center;}
 .lfc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;}
+.lfc-grid.bkc-grid{grid-template-columns:repeat(auto-fill,minmax(270px,1fr));align-items:start;}
 .lfc-grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
 @media(max-width:900px){.lfc-grid-4{grid-template-columns:repeat(2,1fr);}}
 @media(max-width:500px){.lfc-grid-4{grid-template-columns:1fr;}}
@@ -4322,7 +4343,7 @@ textarea{background:var(--surf2);border:1px solid var(--bdr);color:var(--txt);
 </div>
 
 <script src="js/timbrature.js?v=20261029-1"></script>
-<script type="module" src="js/app.js?v=20261123-1700"></script>
+<script type="module" src="js/app.js?v=20261214-1000"></script>
 
 <!-- STATISTICHE (solo Admin) -->
 <div id="page-stats" class="page">
