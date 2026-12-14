@@ -8847,8 +8847,8 @@ function computeBookingItems(){
 }
 
 // Card di una prenotazione in sala (compleanno, privato, scolastica,
-// ricorrente): una riga per dato. Le CineTour Open Air hanno la loro card.
-const BOOK_ACCENT={compleanno:'#e84a4a',privato:'#22c55e',scolastica:'#38a8e8',ricorrente:'#b07cf0'};
+// ricorrente, CineTour Open Air): una riga per dato.
+const BOOK_ACCENT={openair:'#3d9bd9',compleanno:'#e84a4a',privato:'#22c55e',scolastica:'#38a8e8',ricorrente:'#b07cf0'};
 function bookCardHTML(b,o){
   const esc=function(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});};
   const hl=o.hl,today=o.today;
@@ -8868,24 +8868,52 @@ function bookCardHTML(b,o){
   // L'arrivo della richiesta vale solo per la data richiesta
   const arrivo=first&&(!req.dataRichiesta||req.dataRichiesta===first.date)?(req.foyerOraArrivo||req.orarioArrivo||''):'';
   const uTag=userTag(b.createdBy,b.updatedBy);
+  const isOA=b.type==='openair';
+  const luogoArch=isOA&&b.oaLuogoId?(S.oaLuoghi||[]).find(function(l){return l.id===b.oaLuogoId;}):null;
+  const clienteArch=isOA&&b.oaClienteId?(S.oaClienti||[]).find(function(c){return c.id===b.oaClienteId;}):null;
+  const titolo=isOA?(film?film.title:(b.oaFilmTitle||b.name)):b.name;
+  const pill=function(cls,t){return '<i class="bkc-pill '+cls+'">'+t+'</i>';};
+  // Pallino con lo stato del dossier della singola data (solo Open Air)
+  const dot=function(d){
+    if(!isOA||!d.dossier)return '';
+    const st=d.dossier.status;
+    return '<span class="bkc-dot" style="background:'+(st==='confermata'?'#22c55e':st==='annullata'?'#e84a4a':'#888')+'" title="'+(st==='confermata'?'Confermata':st==='annullata'?'Annullata':'Standby')+'"></span>';
+  };
+  const orari=function(d){return dot(d)+esc(d.start||'')+(d.end?' → '+esc(d.end):'');};
   const tel=String(b.contact||'').replace(/[^0-9+]/g,'');
   const isTel=tel.length>=8&&!/@/.test(b.contact);
   let h='<div class="bkc" style="border-top-color:'+accent+'">';
-  h+='<div class="bkc-head"><div><div class="bkc-name" style="color:'+accent+'">'+hl(esc(b.name||'—'))+'</div><div class="bkc-type">'+esc(BOOK_TYPES[b.type]||b.type||'')+'</div></div>';
+  h+='<div class="bkc-head"><div><div class="bkc-name" style="color:'+accent+'">'+hl(esc(titolo||'—'))+'</div><div class="bkc-type">'+esc(BOOK_TYPES[b.type]||b.type||'')+'</div></div>';
   if(uTag)h+='<span class="bkc-tag" title="'+esc(b.updatedBy||b.createdBy||'')+'">'+esc(uTag)+'</span>';
   h+='</div><div class="bkc-body">';
   if(first)h+=row('Data',giorno(first.date,{weekday:'long',day:'numeric',month:'long',year:'numeric'}));
-  h+=row('Sala',hl(esc(salaNome)));
-  if(proiez)h+=row('Proiezione','<i class="bkc-pill '+proiez[0]+'">'+proiez[1]+'</i>');
-  h+=row('Numero persone',b.seats?esc(b.seats):'');
-  h+='<div class="bkc-sec">Dettagli</div>';
-  h+=row('Film',film?hl(esc(film.title)):'');
-  h+=row('Arrivo',esc(arrivo));
-  if(first)h+=row(film?'Inizio film':'Orario',esc(first.start||'')+(!film&&first.end?' → '+esc(first.end):''));
+  if(isOA){
+    if(first)h+=row('Orario',orari(first));
+    h+=row('Luogo',hl(esc(luogoArch?luogoArch.nome+(luogoArch.comune?' — '+luogoArch.comune:''):(b.location||b.oaVia||''))));
+    h+=row('Cliente',hl(esc(clienteArch?clienteArch.ragione:b.oaCliente)));
+    const stato={confermata:['priv','Confermata'],annullata:['no','Annullata'],attesa:['wait','In attesa']}[b.oaStatusProiezione];
+    if(stato)h+=row('Stato',pill(stato[0],stato[1]));
+    if(b.oaPrenotato==='si'||b.oaPrenotato==='no')h+=row('Film prenotato',b.oaPrenotato==='si'?pill('priv','Sì'):pill('no','No'));
+    if(b.oaConfermato==='si')h+=row('Organizzatore',pill('pub','Confermato'));
+    h+='<div class="bkc-sec">Dettagli</div>';
+    h+=row('Distributore',hl(esc((film&&film.distributor)||b.oaDistributor||'')));
+    h+=row('Posti',b.seats?esc(b.seats):'');
+    h+=row('Trasferta',b.oaKm?esc(b.oaKm)+' km A/R':'');
+  } else {
+    h+=row('Sala',hl(esc(salaNome)));
+    if(proiez)h+=row('Proiezione','<i class="bkc-pill '+proiez[0]+'">'+proiez[1]+'</i>');
+    h+=row('Numero persone',b.seats?esc(b.seats):'');
+    h+='<div class="bkc-sec">Dettagli</div>';
+    h+=row('Film',film?hl(esc(film.title)):'');
+    h+=row('Arrivo',esc(arrivo));
+    if(first)h+=row(film?'Inizio film':'Orario',esc(first.start||'')+(!film&&first.end?' → '+esc(first.end):''));
+  }
   if(b.contact)h+=row('Telefono',isTel?'<a href="tel:'+tel+'">'+hl(esc(b.contact))+'</a>':hl(esc(b.contact)));
+  // Niente titolo "Dettagli" se sotto non c'è nessun dato
+  h=h.replace(/<div class="bkc-sec">Dettagli<\/div>$/,'');
   if(list.length>1){
     h+='<div class="bkc-sec">Altre date</div>';
-    list.slice(1,8).forEach(function(d){h+=row(giorno(d.date,{weekday:'short',day:'2-digit',month:'2-digit'}),esc(d.start||'')+(d.end?' → '+esc(d.end):''));});
+    list.slice(1,8).forEach(function(d){h+=row(giorno(d.date,{weekday:'short',day:'2-digit',month:'2-digit'}),orari(d));});
     if(list.length>8)h+='<div class="bkc-more">+ altre '+(list.length-8)+' date</div>';
   }
   h+='</div>';
@@ -9041,101 +9069,7 @@ function renderBookings(){
       return;
     }
     const b=it.raw;
-    if(b.type!=='openair'){h+=bookCardHTML(b,{hl:hl,today:today,search:searchRaw,canEdit:canEdit});return;}
-    const allDates=b.dates||[];
-    const upDates=allDates.filter(function(d){return d.date>=today;});
-    const linkedFilm=b.filmId?S.films.find(function(f){return f.id===b.filmId;}):null;
-    const isOA=b.type==='openair';
-    const title=isOA?(linkedFilm?linkedFilm.title:(b.oaFilmTitle||b.name)):b.name;
-    const typeLabel=BOOK_TYPES[b.type]||b.type;
-    const accent=isOA?'#0d5c8a':'#e84a4a';
-    const sid=salaId(b.sala);
-    const salaNome=sid&&SALE[sid]?SALE[sid].n:(b.postazione||b.sala||'');
-    const luogoArch=isOA&&b.oaLuogoId?S.oaLuoghi.find(function(l){return l.id===b.oaLuogoId;}):null;
-    const clienteArch=isOA&&b.oaClienteId?S.oaClienti.find(function(c){return c.id===b.oaClienteId;}):null;
-    const luogoLabel=luogoArch?(luogoArch.nome+(luogoArch.comune?' — '+luogoArch.comune:'')):b.location;
-    const clienteLabel=clienteArch?clienteArch.ragione:b.oaCliente;
-    // Distributore: da film in archivio o campo libero
-    const distributore=isOA?(linkedFilm?.distributor||b.oaDistributor||''):'';
-    // Stato prenotazione film
-    const prenSi=isOA&&b.oaPrenotato==='si';
-    const prenNo=isOA&&b.oaPrenotato==='no';
-    const prenLabel=prenSi?'Film Prenotato ✅':prenNo?'Film NON Prenotato ❌':'';
-    const confSi=isOA&&b.oaConfermato==='si';
-    const confLabel=confSi?'Confermato organizzatore ✅':'';
-    // Status proiezione
-    const statusPro=isOA?b.oaStatusProiezione||'':'';
-    const statusColor=statusPro==='confermata'?'#22c55e':statusPro==='annullata'?'#e84a4a':'#f59e0b';
-    const statusLabel=statusPro==='confermata'?'Confermata':statusPro==='annullata'?'Annullata':statusPro==='attesa'?'In attesa':'';
-    // Sigla utente
-    const uTag=userTag(b.createdBy,b.updatedBy);
-    // Meta: per OA semplificato (no typeLabel, no duplicati)
-    const meta=isOA
-      ?[b.contact?'📞 '+b.contact:'',b.oaKm?'🚗 '+b.oaKm+' km A/R':'',b.seats?'💺 '+b.seats+' posti':'',clienteLabel?'👤 '+clienteLabel:''].filter(Boolean).join(' · ')
-      :[typeLabel,salaNome?'🎭 '+salaNome:'',b.contact?'📞 '+b.contact:'',b.seats?'💺 '+b.seats+' posti':''].filter(Boolean).join(' · ');
-    const showDates=(upDates.length?upDates:allDates).slice(0,8);
-    const byDay={};
-    showDates.forEach(function(d){if(!byDay[d.date])byDay[d.date]=[];byDay[d.date].push(d);});
-    h+='<div class="lfc" style="border-top-color:'+accent+'">';
-    h+='<div class="lfc-head">';
-    // Riga titolo + sigla utente
-    h+='<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:6px">';
-    h+='<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">';
-    // Status pallino (se OA e status definito)
-    if(isOA&&statusLabel){
-      h+='<span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:'+statusColor+';flex-shrink:0;margin-top:1px" title="'+statusLabel+'"></span>';
-    }
-    h+='<div class="lfc-title" style="color:'+accent+'">'+hl(title)+'</div>';
-    h+='</div>';
-    if(uTag)h+='<span style="font-size:9px;font-weight:700;color:#fff;background:rgba(0,0,0,.3);border-radius:3px;padding:1px 5px;flex-shrink:0;margin-top:2px" title="'+(b.updatedBy||b.createdBy||'')+'">'+uTag+'</span>';
-    h+='</div>';
-    // Per OA: distributore + comune in piccolo sotto il titolo
-    if(isOA){
-      if(distributore) h+='<div style="font-size:11px;color:var(--txt2);margin-top:2px">🏢 '+hl(distributore)+'</div>';
-      var comuneCard=luogoLabel||(b.oaVia?b.oaVia:'');
-      if(comuneCard) h+='<div style="font-size:11px;color:var(--txt2);margin-top:1px">📍 '+hl(comuneCard)+'</div>';
-    }
-    // Badge Film Prenotato + Confermato
-    var badges='';
-    if(isOA&&prenLabel){
-      var badgeColor=prenSi?'rgba(74,232,122,.15)':'rgba(232,74,74,.12)';
-      var badgeBorder=prenSi?'rgba(74,232,122,.4)':'rgba(232,74,74,.35)';
-      var badgeTxt=prenSi?'#16a34a':'#e84a4a';
-      badges+='<span style="font-size:10px;font-weight:700;color:'+badgeTxt+';background:'+badgeColor+';border:1px solid '+badgeBorder+';border-radius:4px;padding:1px 7px">'+prenLabel+'</span> ';
-    }
-    if(isOA&&confLabel){
-      badges+='<span style="font-size:10px;font-weight:700;color:#0369a1;background:rgba(3,105,161,.1);border:1px solid rgba(3,105,161,.35);border-radius:4px;padding:1px 7px">'+confLabel+'</span>';
-    }
-    if(badges) h+='<div style="margin-top:5px;margin-bottom:3px">'+badges+'</div>';
-    if(meta) h+='<div class="lfc-meta">'+hl(meta)+'</div>';
-    h+='<div class="lfc-count" style="background:'+accent+'22;color:'+accent+'">'+allDates.length+' data'+(allDates.length===1?'':'te')+' totali'+(upDates.length?' · '+upDates.length+' future':'')+'</div>';
-    h+='</div><div class="lfc-days">';
-    Object.keys(byDay).sort().forEach(function(ds){
-      const d=new Date(ds+'T12:00:00');
-      const dayLabel=d.toLocaleDateString('it-IT',{weekday:'short',day:'2-digit',month:'2-digit'});
-      h+='<div><div class="lfc-day-name">'+dayLabel+'</div><div class="lfc-slots">';
-      byDay[ds].forEach(function(slot){
-        // Per OA: mostra indicatore stato dossier
-        let statusDot='';
-        if(isOA&&slot.dossier){
-          const sc=slot.dossier.status==='confermata'?'#4ae87a':slot.dossier.status==='annullata'?'#e84a4a':'#888';
-          const sl=slot.dossier.status==='confermata'?'Confermata':slot.dossier.status==='annullata'?'Annullata':'Standby';
-          statusDot='<span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:'+sc+';margin-right:3px;vertical-align:middle" title="'+sl+'"></span>';
-        }
-        h+='<span class="lfc-slot"><span class="lfc-slot-time">'+statusDot+slot.start+(slot.end?' → '+slot.end:'')+'</span></span>';
-      });
-      h+='</div></div>';
-    });
-    if(allDates.length>showDates.length)h+='<div style="font-size:10px;color:var(--txt2);padding:4px 14px">+ altre '+(allDates.length-showDates.length)+' date</div>';
-    h+='</div>';
-    if(b.note)h+='<div style="font-size:11px;color:var(--txt2);padding:6px 14px;border-top:1px solid var(--bdr)">📝 '+hl(b.note)+'</div>';
-    if(canEdit){
-      h+='<div class="fac" style="padding:8px 14px;border-top:1px solid var(--bdr)">';
-      h+='<button class="btn bg bs" data-bid="'+b.id+'" onclick="editBook(this.dataset.bid)">✏ Modifica</button>';
-      h+='<button class="btn bd bs" data-bid="'+b.id+'" onclick="delBook(this.dataset.bid)">✕ Elimina</button>';
-      h+='</div>';
-    }
-    h+='</div>';
+    h+=bookCardHTML(b,{hl:hl,today:today,search:searchRaw,canEdit:canEdit});
   });
   h+='</div>';
   w.innerHTML=h;
