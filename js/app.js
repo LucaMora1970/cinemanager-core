@@ -8872,6 +8872,9 @@ function bookCardHTML(b,o){
   const luogoArch=isOA&&b.oaLuogoId?(S.oaLuoghi||[]).find(function(l){return l.id===b.oaLuogoId;}):null;
   const clienteArch=isOA&&b.oaClienteId?(S.oaClienti||[]).find(function(c){return c.id===b.oaClienteId;}):null;
   const titolo=isOA?(film?film.title:(b.oaFilmTitle||b.name)):b.name;
+  // Nome Open Air del tipo "Località — Testo — data": una riga per parte (solo
+  // se il titolo viene dal nome, i titoli dei film restano interi)
+  const parti=isOA&&!film&&!b.oaFilmTitle?String(titolo||'').split(/\s+[-–—]\s+/).filter(Boolean):[titolo];
   const pill=function(cls,t){return '<i class="bkc-pill '+cls+'">'+t+'</i>';};
   // Pallino con lo stato del dossier della singola data (solo Open Air)
   const dot=function(d){
@@ -8883,7 +8886,7 @@ function bookCardHTML(b,o){
   const tel=String(b.contact||'').replace(/[^0-9+]/g,'');
   const isTel=tel.length>=8&&!/@/.test(b.contact);
   let h='<div class="bkc" style="border-top-color:'+accent+'">';
-  h+='<div class="bkc-head"><div><div class="bkc-name" style="color:'+accent+'">'+hl(esc(titolo||'—'))+'</div><div class="bkc-type">'+esc(BOOK_TYPES[b.type]||b.type||'')+'</div></div>';
+  h+='<div class="bkc-head"><div><div class="bkc-name" style="color:'+accent+'">'+hl(esc(parti[0]||'—'))+'</div>'+parti.slice(1).map(function(t){return '<div class="bkc-sub">'+hl(esc(t))+'</div>';}).join('')+'<div class="bkc-type">'+esc(BOOK_TYPES[b.type]||b.type||'')+'</div></div>';
   if(uTag)h+='<span class="bkc-tag" title="'+esc(b.updatedBy||b.createdBy||'')+'">'+esc(uTag)+'</span>';
   h+='</div><div class="bkc-body">';
   if(first)h+=row('Data',giorno(first.date,{weekday:'long',day:'numeric',month:'long',year:'numeric'}));
