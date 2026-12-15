@@ -4465,7 +4465,7 @@ function onBTypeChange(){
   if(pubRow)pubRow.style.display=(t==='ricorrente'||t==='privato')?'':'none';
   if(isOA){
     const pno=document.getElementById('bOAPrenNo');if(pno)pno.checked=true;
-    const att=document.getElementById('bOAStatusAtt');if(att)att.checked=true;
+    const stSel=document.getElementById('bOAStatus');if(stSel)stSel.value='attesa';
     const cno=document.getElementById('bOAConfNo');if(cno)cno.checked=true;
     const sno=document.getElementById('bOAScarNo');if(sno)sno.checked=true;
     fillOAFilmDropdown();
@@ -4680,8 +4680,8 @@ function editBook(id){
     const pEl=document.querySelector('input[name="bOAPrenotato"][value="'+pVal+'"]');
     if(pEl)pEl.checked=true;
     const stVal=b.oaStatusProiezione||'attesa';
-    const stEl=document.querySelector('input[name="bOAStatus"][value="'+stVal+'"]');
-    if(stEl)stEl.checked=true;
+    const stEl=document.getElementById('bOAStatus');
+    if(stEl)stEl.value=stVal;
     const cVal=b.oaConfermato||'no';
     const cEl=document.querySelector('input[name="bOAConfermato"][value="'+cVal+'"]');
     if(cEl)cEl.checked=true;
@@ -5680,7 +5680,7 @@ async function svBook(){
     oaVersione:isOA?(document.getElementById('bOAVersione')?.value||'IT'):'',
     oaSpettatori:isOA?(parseInt(document.getElementById('bOASpettatori')?.value)||((S.bookings.find(function(b){return b.id===eid;})||{}).oaSpettatori||0)):0,
     oaCliente:isOA?(document.getElementById('bOACliente')?.value.trim()||''):'',
-    oaStatusProiezione:isOA?(document.querySelector('input[name="bOAStatus"]:checked')?.value||'attesa'):'',
+    oaStatusProiezione:isOA?(document.getElementById('bOAStatus')?.value||'attesa'):'',
     oaPrenotato:isOA?(document.querySelector('input[name="bOAPrenotato"]:checked')?.value||'no'):'',
     oaConfermato:isOA?(document.querySelector('input[name="bOAConfermato"]:checked')?.value||'no'):'',
     oaScaricato:isOA?(document.querySelector('input[name="bOAScaricato"]:checked')?.value||'no'):'',

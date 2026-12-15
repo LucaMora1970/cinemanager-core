@@ -3284,20 +3284,11 @@ textarea{background:var(--surf2);border:1px solid var(--bdr);color:var(--txt);
         <!-- Status proiezione -->
         <div class="fr">
           <label class="flb">🔴 Status proiezione</label>
-          <div style="display:flex;gap:12px;margin-top:4px;flex-wrap:wrap">
-            <label class="oa-radio-dot" style="font-size:13px;display:flex;align-items:center;gap:7px;cursor:pointer">
-              <input type="radio" name="bOAStatus" value="confermata" id="bOAStatusConf" style="display:none">
-              <span class="oa-radio-ball" style="display:inline-block;width:11px;height:11px;border-radius:50%;background:#22c55e;flex-shrink:0"></span> Confermata
-            </label>
-            <label class="oa-radio-dot" style="font-size:13px;display:flex;align-items:center;gap:7px;cursor:pointer">
-              <input type="radio" name="bOAStatus" value="attesa" id="bOAStatusAtt" checked style="display:none">
-              <span class="oa-radio-ball" style="display:inline-block;width:11px;height:11px;border-radius:50%;background:#f59e0b;flex-shrink:0"></span> In attesa
-            </label>
-            <label class="oa-radio-dot" style="font-size:13px;display:flex;align-items:center;gap:7px;cursor:pointer">
-              <input type="radio" name="bOAStatus" value="annullata" id="bOAStatusAnn" style="display:none">
-              <span class="oa-radio-ball" style="display:inline-block;width:11px;height:11px;border-radius:50%;background:#e84a4a;flex-shrink:0"></span> Annullata
-            </label>
-          </div>
+          <select id="bOAStatus" style="width:100%">
+            <option value="attesa">🟠 In attesa</option>
+            <option value="confermata">🟢 Confermata</option>
+            <option value="annullata">🔴 Annullata</option>
+          </select>
         </div>
 
         <!-- Note -->
@@ -4347,7 +4338,7 @@ textarea{background:var(--surf2);border:1px solid var(--bdr);color:var(--txt);
 </div>
 
 <script src="js/timbrature.js?v=20261029-1"></script>
-<script type="module" src="js/app.js?v=20261214-1200"></script>
+<script type="module" src="js/app.js?v=20261215-0900"></script>
 
 <!-- STATISTICHE (solo Admin) -->
 <div id="page-stats" class="page">
