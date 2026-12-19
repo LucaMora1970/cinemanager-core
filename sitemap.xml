@@ -21,17 +21,7 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://www.cinemamultisalateatro.ch/film-mn8qz24byvvcldegjua.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://www.cinemamultisalateatro.ch/film-mn8r1s2cbcr4llrde2.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://www.cinemamultisalateatro.ch/film-mn8r43f7lq919cjl7.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -51,6 +41,21 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://www.cinemamultisalateatro.ch/film-mn8qz24byvvcldegjua.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.cinemamultisalateatro.ch/film-mn8r43f7lq919cjl7.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.cinemamultisalateatro.ch/film-mn8r7r6w44clkmvfgoz.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://www.cinemamultisalateatro.ch/film-mn8r4xlrzjucrsmus9k.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -61,12 +66,7 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.cinemamultisalateatro.ch/film-mn8r7r6w44clkmvfgoz.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://www.cinemamultisalateatro.ch/film-mnbr1skibglotm1rbiu.html</loc>
+    <loc>https://www.cinemamultisalateatro.ch/film-mn8r9kxzwqdydwh4qmd.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -76,12 +76,7 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.cinemamultisalateatro.ch/film-mn8r9kxzwqdydwh4qmd.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://www.cinemamultisalateatro.ch/film-mnbr1sllvd1qivp80kg.html</loc>
+    <loc>https://www.cinemamultisalateatro.ch/film-mnbr1skibglotm1rbiu.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -91,12 +86,7 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.cinemamultisalateatro.ch/film-mnbr1srwyticj5gphb.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://www.cinemamultisalateatro.ch/film-mnbr1sqrieoypcj2qf.html</loc>
+    <loc>https://www.cinemamultisalateatro.ch/film-mnbr1sllvd1qivp80kg.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -106,12 +96,22 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.cinemamultisalateatro.ch/film-mnbr1stkd0bwx4kfj66.html</loc>
+    <loc>https://www.cinemamultisalateatro.ch/film-mnbr1sqrieoypcj2qf.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.cinemamultisalateatro.ch/film-mnbr1srwyticj5gphb.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.cinemamultisalateatro.ch/film-mnbr1supylu2noo4o9k.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.cinemamultisalateatro.ch/film-mnbr1stkd0bwx4kfj66.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -131,12 +131,12 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.cinemamultisalateatro.ch/film-mnbr1t2yw3g8y2sqqmf.html</loc>
+    <loc>https://www.cinemamultisalateatro.ch/film-mnbr1t1qa5cwu7lsybe.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.cinemamultisalateatro.ch/film-mnbr1t1qa5cwu7lsybe.html</loc>
+    <loc>https://www.cinemamultisalateatro.ch/film-mnbr1t2yw3g8y2sqqmf.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -161,6 +161,11 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://www.cinemamultisalateatro.ch/film-mnbr1t9vesj0mptxcko.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://www.cinemamultisalateatro.ch/film-mnbr1tbbjr7zq2dnqx8.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -171,12 +176,7 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.cinemamultisalateatro.ch/film-mnbr1t9vesj0mptxcko.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://www.cinemamultisalateatro.ch/film-mnbr1thjn1qgja41xrh.html</loc>
+    <loc>https://www.cinemamultisalateatro.ch/film-mnbr1tg3rfj36s7y869.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -186,17 +186,17 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.cinemamultisalateatro.ch/film-mnbr1tg3rfj36s7y869.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://www.cinemamultisalateatro.ch/film-mnbr1tijq0xwyu3uanl.html</loc>
+    <loc>https://www.cinemamultisalateatro.ch/film-mnbr1thjn1qgja41xrh.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.cinemamultisalateatro.ch/film-mnbr1tkvu0wyoa83unp.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.cinemamultisalateatro.ch/film-mnbr1tijq0xwyu3uanl.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -231,12 +231,12 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.cinemamultisalateatro.ch/film-mng1snlbrrg0gsps2i9.html</loc>
+    <loc>https://www.cinemamultisalateatro.ch/film-mnf25v563hugqpigtc.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.cinemamultisalateatro.ch/film-mnf25v563hugqpigtc.html</loc>
+    <loc>https://www.cinemamultisalateatro.ch/film-mng1snlbrrg0gsps2i9.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -296,12 +296,12 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.cinemamultisalateatro.ch/film-mng1sshgr4ob5t26pt.html</loc>
+    <loc>https://www.cinemamultisalateatro.ch/film-mng1ssdrewmk9ju2iqj.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.cinemamultisalateatro.ch/film-mng1ssdrewmk9ju2iqj.html</loc>
+    <loc>https://www.cinemamultisalateatro.ch/film-mng1sshgr4ob5t26pt.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -336,6 +336,11 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://www.cinemamultisalateatro.ch/film-mngb3p4zxz6sop8v1rm.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://www.cinemamultisalateatro.ch/film-mngb3p6cn1b3hfxba6.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -346,7 +351,7 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.cinemamultisalateatro.ch/film-mngb3p4zxz6sop8v1rm.html</loc>
+    <loc>https://www.cinemamultisalateatro.ch/film-mngb3p9618c6upicyxhj.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -356,17 +361,12 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.cinemamultisalateatro.ch/film-mngb3p9618c6upicyxhj.html</loc>
+    <loc>https://www.cinemamultisalateatro.ch/film-mngb3pe4cyeeke27la4.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.cinemamultisalateatro.ch/film-mngb3pbu92ianemsk8k.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://www.cinemamultisalateatro.ch/film-mngb3pe4cyeeke27la4.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -406,17 +406,17 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://www.cinemamultisalateatro.ch/film-mogumfi8da8uytat32v.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://www.cinemamultisalateatro.ch/film-mogumfkmqss3xzzf0j.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.cinemamultisalateatro.ch/film-mogumeilo89u4g227ck.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://www.cinemamultisalateatro.ch/film-mogumfi8da8uytat32v.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -436,12 +436,17 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://www.cinemamultisalateatro.ch/film-mogumg6zq78g0tob53r.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://www.cinemamultisalateatro.ch/film-mogumg4oqh06o4kuqzs.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.cinemamultisalateatro.ch/film-mogumg6zq78g0tob53r.html</loc>
+    <loc>https://www.cinemamultisalateatro.ch/film-mogumgtxwpq9ngqipmp.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -456,7 +461,7 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.cinemamultisalateatro.ch/film-mogumgtxwpq9ngqipmp.html</loc>
+    <loc>https://www.cinemamultisalateatro.ch/film-mogumiekf2p9ms3a0z.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -466,22 +471,17 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.cinemamultisalateatro.ch/film-mogumhzz95387u6s8p.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://www.cinemamultisalateatro.ch/film-mogumjtsb48rocia5ra.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.cinemamultisalateatro.ch/film-mogumiekf2p9ms3a0z.html</loc>
+    <loc>https://www.cinemamultisalateatro.ch/film-mogumj17ffd0rp14x19.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.cinemamultisalateatro.ch/film-mogumj17ffd0rp14x19.html</loc>
+    <loc>https://www.cinemamultisalateatro.ch/film-mogumhzz95387u6s8p.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -531,12 +531,12 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.cinemamultisalateatro.ch/film-mqpasc6tbr8si62wh8.html</loc>
+    <loc>https://www.cinemamultisalateatro.ch/film-mqpasbasq7h4ri5ucji.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.cinemamultisalateatro.ch/film-mqpasbasq7h4ri5ucji.html</loc>
+    <loc>https://www.cinemamultisalateatro.ch/film-mqpasc6tbr8si62wh8.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -566,6 +566,11 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://www.cinemamultisalateatro.ch/film-mrfi72iimybgf0qsmbo.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://www.cinemamultisalateatro.ch/film-mrfi72ki0p3oyv098bh.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -576,7 +581,7 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.cinemamultisalateatro.ch/film-mrfi72iimybgf0qsmbo.html</loc>
+    <loc>https://www.cinemamultisalateatro.ch/film-mrfi72q5opik1t9nxz.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -586,7 +591,7 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.cinemamultisalateatro.ch/film-mrfi72q5opik1t9nxz.html</loc>
+    <loc>https://www.cinemamultisalateatro.ch/film-mrfi730ctgwofov0z8e.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -601,17 +606,7 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.cinemamultisalateatro.ch/film-mrfi730ctgwofov0z8e.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://www.cinemamultisalateatro.ch/film-mrfi734hrsmuftuyk6b.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://www.cinemamultisalateatro.ch/film-mrfi738sw3azcupzw5n.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -622,6 +617,11 @@
   </url>
   <url>
     <loc>https://www.cinemamultisalateatro.ch/film-mrfi73as8xh5fl7lu49.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.cinemamultisalateatro.ch/film-mrfi738sw3azcupzw5n.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -641,7 +641,7 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.cinemamultisalateatro.ch/film-mrfi73mkkuixwe99ywg.html</loc>
+    <loc>https://www.cinemamultisalateatro.ch/film-mrfi73imn6wckpe8ijo.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -651,7 +651,7 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.cinemamultisalateatro.ch/film-mrfi73imn6wckpe8ijo.html</loc>
+    <loc>https://www.cinemamultisalateatro.ch/film-mrfi73mkkuixwe99ywg.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -676,11 +676,6 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.cinemamultisalateatro.ch/film-mrkr7hbbm6rqa2u5977.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://www.cinemamultisalateatro.ch/film-mrndnr7q35f34vc2kgm.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -691,12 +686,17 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.cinemamultisalateatro.ch/film-mrox4hkjrcybcgn1ljm.html</loc>
+    <loc>https://www.cinemamultisalateatro.ch/film-mrox5u89h5acgs7bflc.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.cinemamultisalateatro.ch/film-mrox5u89h5acgs7bflc.html</loc>
+    <loc>https://www.cinemamultisalateatro.ch/film-mrkr7hbbm6rqa2u5977.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.cinemamultisalateatro.ch/film-mrox4hkjrcybcgn1ljm.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -741,6 +741,11 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://www.cinemamultisalateatro.ch/film-ms342wy3rraeg4wwjq.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://www.cinemamultisalateatro.ch/film-ms342w4exdrg6b4p9ti.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -756,7 +761,7 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.cinemamultisalateatro.ch/film-ms342wy3rraeg4wwjq.html</loc>
+    <loc>https://www.cinemamultisalateatro.ch/film-ms342y49o6mru98g1mc.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -767,11 +772,6 @@
   </url>
   <url>
     <loc>https://www.cinemamultisalateatro.ch/film-ms342ykesh1oriwvf7d.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://www.cinemamultisalateatro.ch/film-ms342y49o6mru98g1mc.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -796,6 +796,16 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://www.cinemamultisalateatro.ch/film-mtk45piryepdgihmkxi.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.cinemamultisalateatro.ch/film-mtgy77jt2dntsllspfh.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://www.cinemamultisalateatro.ch/film-msd168i5c6a4ho9u5md.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -806,22 +816,12 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.cinemamultisalateatro.ch/film-mtgy77jt2dntsllspfh.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://www.cinemamultisalateatro.ch/film-mtk45piryepdgihmkxi.html</loc>
+    <loc>https://www.cinemamultisalateatro.ch/film-mtk45poh7lvfr8e42k.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.cinemamultisalateatro.ch/film-mtk45pko0vltxh04g5nh.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://www.cinemamultisalateatro.ch/film-mtk45poh7lvfr8e42k.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -846,12 +846,12 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.cinemamultisalateatro.ch/film-mtk45q24wz9lrfwckdc.html</loc>
+    <loc>https://www.cinemamultisalateatro.ch/film-mtk45pzpswvgs2hvgjj.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.cinemamultisalateatro.ch/film-mtk45pzpswvgs2hvgjj.html</loc>
+    <loc>https://www.cinemamultisalateatro.ch/film-mtk45q24wz9lrfwckdc.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -906,12 +906,12 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.cinemamultisalateatro.ch/film-mvrxqgvgweq9rbnux1.html</loc>
+    <loc>https://www.cinemamultisalateatro.ch/film-mw58si0ze36zefp1afj.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.cinemamultisalateatro.ch/film-mw58si0ze36zefp1afj.html</loc>
+    <loc>https://www.cinemamultisalateatro.ch/film-mvrxqgvgweq9rbnux1.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -931,12 +931,7 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.cinemamultisalateatro.ch/film-mwkkvrbezkwgqj4ysjl.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://www.cinemamultisalateatro.ch/film-mwkkvrd20bdg68zwimd.html</loc>
+    <loc>https://www.cinemamultisalateatro.ch/film-mwkkvrg4rqkpndl4s4.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -946,12 +941,17 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://www.cinemamultisalateatro.ch/film-mwkkvrbezkwgqj4ysjl.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://www.cinemamultisalateatro.ch/film-mwkkvremdlsawnn5k8l.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.cinemamultisalateatro.ch/film-mwkkvrg4rqkpndl4s4.html</loc>
+    <loc>https://www.cinemamultisalateatro.ch/film-mwkkvrd20bdg68zwimd.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -961,17 +961,7 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.cinemamultisalateatro.ch/film-mwkkvrpi9al1z6ea27j.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://www.cinemamultisalateatro.ch/film-mwkkvrkwl6xr31zkst.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://www.cinemamultisalateatro.ch/film-mwkkvrr3vzij52x74ik.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -986,12 +976,22 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://www.cinemamultisalateatro.ch/film-mwkkvrpi9al1z6ea27j.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.cinemamultisalateatro.ch/film-mwkkvrr3vzij52x74ik.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://www.cinemamultisalateatro.ch/film-mwkkvrsncnfa7zvj15m.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.cinemamultisalateatro.ch/film-mwkkvrxh9hd5taxgn4r.html</loc>
+    <loc>https://www.cinemamultisalateatro.ch/film-mwkkvru91b2xaq1d1ry.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -1001,7 +1001,7 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.cinemamultisalateatro.ch/film-mwkkvs12lqlfleei4cn.html</loc>
+    <loc>https://www.cinemamultisalateatro.ch/film-mwkkvrxh9hd5taxgn4r.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -1011,7 +1011,7 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.cinemamultisalateatro.ch/film-mwkkvru91b2xaq1d1ry.html</loc>
+    <loc>https://www.cinemamultisalateatro.ch/film-mwkkvs12lqlfleei4cn.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -1026,12 +1026,12 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.cinemamultisalateatro.ch/film-mxcco1dd85jprj3ihtg.html</loc>
+    <loc>https://www.cinemamultisalateatro.ch/film-mxd2j0wqs4362k3s7qp.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.cinemamultisalateatro.ch/film-mxd2j0wqs4362k3s7qp.html</loc>
+    <loc>https://www.cinemamultisalateatro.ch/film-mxcco1dd85jprj3ihtg.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -1051,22 +1051,7 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.cinemamultisalateatro.ch/evento-giorno-mttuuj6z5ka5292t4ml.html</loc>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://www.cinemamultisalateatro.ch/evento-giorno-mttuosz3boaniqduace.html</loc>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://www.cinemamultisalateatro.ch/evento-giorno-evento-1788093697292.html</loc>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://www.cinemamultisalateatro.ch/evento-giorno-mtvnomzu5whjkb0sk7b.html</loc>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
   </url>
@@ -1081,12 +1066,17 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.cinemamultisalateatro.ch/evento-giorno-muctzk1bluhktpjm55k.html</loc>
+    <loc>https://www.cinemamultisalateatro.ch/evento-giorno-mtvnomzu5whjkb0sk7b.html</loc>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.cinemamultisalateatro.ch/evento-giorno-muctk9jy9iizfu3box4.html</loc>
+    <loc>https://www.cinemamultisalateatro.ch/evento-giorno-mttuosz3boaniqduace.html</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.cinemamultisalateatro.ch/evento-giorno-mttuuj6z5ka5292t4ml.html</loc>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
   </url>
@@ -1096,12 +1086,22 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.cinemamultisalateatro.ch/evento-giorno-mucu88645nbfz3bbj55.html</loc>
+    <loc>https://www.cinemamultisalateatro.ch/evento-giorno-muctk9jy9iizfu3box4.html</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.cinemamultisalateatro.ch/evento-giorno-muctzk1bluhktpjm55k.html</loc>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.cinemamultisalateatro.ch/evento-giorno-mvjmpqugll3btqm6st.html</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.cinemamultisalateatro.ch/evento-giorno-mucu88645nbfz3bbj55.html</loc>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
   </url>
