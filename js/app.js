@@ -563,7 +563,7 @@ function rs(){
   });
 
   let dArr=days.map((d,i)=>({d,i}));
-  if(fDay!=='all')dArr=dArr.filter(x=>x.toLocalDate(d)===fDay);
+  if(fDay!=='all')dArr=dArr.filter(x=>toLocalDate(x.d)===fDay);
 
   const sale=fSala==='all'?['1','2','3','4']:[String(fSala)];
   const html=[];
