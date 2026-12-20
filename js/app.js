@@ -544,6 +544,7 @@ function rs(){
       <span class="day-date">${fd(d)}</span>
       ${count?`<span class="day-count">${count} spettacol${count===1?'o':'i'}</span>`:''}
       <div class="day-copy" style="margin-left:auto;display:flex;gap:6px;flex-wrap:wrap">
+        <button class="btn bg bs" onclick="openSim('${ds}')" title="Prova combinazioni film/sala per questo giorno senza modificare la programmazione" style="color:#b07cf0;border-color:rgba(176,124,240,.4)">🧪 Simula</button>
         <button class="btn bg bs" onclick="clearDay('${ds}')" title="Cancella tutti gli spettacoli della giornata" style="color:var(--red);border-color:rgba(232,74,74,.35)">🗑 Cancella</button>
         <button class="btn bg bs" onclick="openDupDayModal('${ds}')" title="Duplica intera giornata" style="color:var(--c3);border-color:rgba(58,232,170,.35)">📅 Duplica</button>
         ${sale.map(sid=>`
@@ -1851,6 +1852,245 @@ function nearestFasciaGlobal(t){
 }
 window.openVerifica=openVerifica;
 window.nearestFasciaGlobal=nearestFasciaGlobal;
+
+
+// ── SIMULATORE GIORNATA ─────────────────────────────────
+// Bozza in memoria di UNA giornata (copiata dalla programmazione reale) per
+// provare combinazioni film/sala/orario e vedere subito i blocchi possibili:
+// sovrapposizioni, sala bloccata, intervallo troppo corto, stesso film in più
+// sale nella stessa fascia. Niente viene scritto su Firestore finché non si
+// preme "Applica" (che tocca solo i `shows` di quel giorno).
+var _sim=null;
+function simEsc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function simEnd(s){var a=t2m(s.start),b=t2m(s.end);return b<=a?b+1440:b;}
+function simSale(){return Object.keys(SALE);}
+function simFromReal(day){
+  return S.shows.filter(function(s){return s.day===day;}).map(function(s){
+    return {id:s.id,filmId:s.filmId,sala:salaId(s.sala)||String(s.sala),start:s.start,end:s.end,interval:s.interval||20,_real:true};
+  });
+}
+function simFixed(day){
+  // Occupazioni non modificabili da qui: eventi/prenotazioni e blocchi sala
+  var dow=new Date(day+'T12:00:00').getDay();
+  var book=bookingSlotsForDay(day).map(function(b){
+    return {sala:salaId(b.sala)||String(b.sala),start:b.start,end:b.end,label:b.salaNome||b._bookingName||'Evento',kind:'book'};
+  });
+  var blocchi=(S.salaBlocchi||[]).filter(function(b){return b.tipo==='ricorrente'?b.giorno===dow:b.data===day;}).map(function(b){
+    return {sala:salaId(b.sala)||String(b.sala),start:b.oraInizio,end:b.oraFine,label:b.motivo||'Sala bloccata',kind:'block'};
+  });
+  return book.concat(blocchi);
+}
+function openSim(giorno){
+  if(!S.films.length){toast('Archivio film non ancora caricato','err');return;}
+  // Giorno di partenza: quello del pulsante nella vista "Per Giorno", altrimenti
+  // il filtro Giorno, altrimenti il primo giorno della settimana mostrata
+  var fDv=document.getElementById('fD')?document.getElementById('fD').value:'all';
+  var day=(typeof giorno==='string'&&giorno)||(fDv&&fDv!=='all'?fDv:toLocalDate(wdays()[0]));
+  _sim={day:day,cur:0,sc:[{name:'A',shows:simFromReal(day)}]};
+  fillF();
+  var fSel=document.getElementById('simFilm');
+  fSel.innerHTML=document.getElementById('mFilm').innerHTML;
+  document.getElementById('simDay').value=day;
+  document.getElementById('simSala').innerHTML=simSale().map(function(id){return '<option value="'+id+'">'+simEsc(SALE[id].n)+'</option>';}).join('');
+  document.getElementById('ovSim').classList.add('on');
+  renderSim();
+}
+function simCur(){return _sim.sc[_sim.cur];}
+function simSetDay(v){
+  if(!v)return;
+  _sim.day=v;_sim.sc=[{name:'A',shows:simFromReal(v)}];_sim.cur=0;renderSim();
+}
+function simTab(i){_sim.cur=i;renderSim();}
+function simNewScenario(copy){
+  if(_sim.sc.length>=5){toast('Massimo 5 scenari','err');return;}
+  var base=copy?simCur().shows.map(function(s){return Object.assign({},s,{id:uid(),_real:false});}):[];
+  _sim.sc.push({name:String.fromCharCode(65+_sim.sc.length),shows:base});
+  _sim.cur=_sim.sc.length-1;renderSim();
+}
+function simDelScenario(){
+  if(_sim.sc.length<2)return;
+  _sim.sc.splice(_sim.cur,1);
+  _sim.sc.forEach(function(s,i){s.name=String.fromCharCode(65+i);});
+  _sim.cur=0;renderSim();
+}
+function simReset(){
+  if(simCur().shows.length&&!confirm('Riportare lo scenario '+simCur().name+' alla programmazione reale del giorno?'))return;
+  simCur().shows=simFromReal(_sim.day);renderSim();
+}
+function simClear(){simCur().shows=[];renderSim();}
+function simAdd(sala,start,filmId,interval){
+  var film=S.films.find(function(f){return f.id===filmId;});
+  if(!film){toast('Seleziona un film','err');return;}
+  if(!film.duration||film.duration<=0){toast('"'+film.title+'" non ha durata in archivio','err');return;}
+  if(!start){toast('Indica l\'orario di inizio','err');return;}
+  start=r5(start);
+  simCur().shows.push({id:uid(),filmId:filmId,sala:sala,start:start,end:am(start,film.duration),interval:interval});
+  renderSim();
+}
+function simAddForm(){
+  simAdd(document.getElementById('simSala').value,document.getElementById('simStart').value,
+    document.getElementById('simFilm').value,parseInt(document.getElementById('simInt').value)||20);
+}
+function simUpd(id,k,v){
+  var s=simCur().shows.find(function(x){return x.id===id;});if(!s)return;
+  if(k==='start'){
+    if(!v)return;
+    var f=S.films.find(function(x){return x.id===s.filmId;});
+    s.start=r5(v);s.end=am(s.start,(f&&f.duration)||0);
+  }else if(k==='interval')s.interval=parseInt(v)||20;
+  else s[k]=v;
+  renderSim();
+}
+function simDel(id){simCur().shows=simCur().shows.filter(function(x){return x.id!==id;});renderSim();}
+// Primo orario libero per il film in ogni sala (rispetta blocchi, eventi, spettacoli e intervallo)
+function simFirstFree(sala,film,interval){
+  var fixed=simFixed(_sim.day).filter(function(x){return x.sala===sala;});
+  var occ=simCur().shows.filter(function(x){return x.sala===sala;}).map(function(x){return {s:t2m(x.start),e:simEnd(x)+(x.interval||20)};})
+    .concat(fixed.map(function(x){var e=t2m(x.end);var s=t2m(x.start);return {s:s,e:e<=s?e+1440:e};}));
+  for(var t=600;t<=1380;t+=5){
+    var e=t+film.duration;
+    if(!occ.some(function(o){return t<o.e&&o.s<e+interval;}))return t;
+  }
+  return null;
+}
+function simChecks(){
+  var out=[],shows=simCur().shows,fixed=simFixed(_sim.day);
+  var lab=function(s){var f=S.films.find(function(x){return x.id===s.filmId;});return '<strong>'+simEsc(f?f.title:'?')+'</strong>';};
+  var sn2=function(id){return simEsc((SALE[id]||{}).n||id);};
+  shows.forEach(function(s){
+    var f=S.films.find(function(x){return x.id===s.filmId;});
+    if(!f||!f.duration)out.push({sev:'warn',msg:lab(s)+' non ha una durata in archivio'});
+    if(isSalaBlocked(s.sala,_sim.day,s.start,s.end)){
+      var m=salaBlockedMotivo(s.sala,_sim.day,s.start,s.end);
+      out.push({sev:'err',msg:lab(s)+' ('+s.start+'–'+s.end+') cade in un <strong>blocco di '+sn2(s.sala)+'</strong>'+(m?': '+simEsc(m):'')});
+    }
+  });
+  simSale().forEach(function(sid){
+    var list=shows.filter(function(s){return s.sala===sid;}).sort(function(a,b){return t2m(a.start)-t2m(b.start);});
+    for(var i=0;i<list.length-1;i++){
+      var a=list[i],b=list[i+1],gap=t2m(b.start)-simEnd(a);
+      if(gap<0)out.push({sev:'err',msg:sn2(sid)+': '+lab(a)+' (fine '+a.end+') si sovrappone di '+(-gap)+' min con '+lab(b)+' (inizio '+b.start+')'});
+      else if(gap<(a.interval||20))out.push({sev:'warn',msg:sn2(sid)+': tra '+lab(a)+' e '+lab(b)+' ci sono solo <strong>'+gap+' min</strong> (intervallo previsto '+(a.interval||20)+')'});
+    }
+    fixed.filter(function(x){return x.sala===sid&&x.kind==='book';}).forEach(function(x){
+      var xs=t2m(x.start),xe=t2m(x.end);if(xe<=xs)xe+=1440;
+      list.forEach(function(s){if(t2m(s.start)<xe&&xs<simEnd(s))out.push({sev:'err',msg:sn2(sid)+': '+lab(s)+' ('+s.start+'–'+s.end+') si sovrappone all\'evento <strong>'+simEsc(x.label)+'</strong> ('+x.start+'–'+x.end+')'});});
+    });
+  });
+  var byFilm={};
+  shows.forEach(function(s){(byFilm[s.filmId]=byFilm[s.filmId]||[]).push(s);});
+  Object.keys(byFilm).forEach(function(fid){
+    var l=byFilm[fid];
+    for(var i=0;i<l.length-1;i++)for(var j=i+1;j<l.length;j++){
+      if(l[i].sala===l[j].sala)continue;
+      var fa=nearestFasciaGlobal(l[i].start),fb=nearestFasciaGlobal(l[j].start);
+      if(fa===fb)out.push({sev:'warn',msg:lab(l[i])+' è in fascia '+fa+' sia in '+sn2(l[i].sala)+' ('+l[i].start+') che in '+sn2(l[j].sala)+' ('+l[j].start+')'});
+    }
+  });
+  return out;
+}
+function renderSim(){
+  var sc=simCur(),day=_sim.day;
+  var fixed=simFixed(day);
+  var allMin=sc.shows.map(function(s){return t2m(s.start);}).concat(fixed.map(function(x){return t2m(x.start);}));
+  var allMax=sc.shows.map(simEnd).concat(fixed.map(function(x){var e=t2m(x.end);return e<=t2m(x.start)?e+1440:e;}));
+  var t0=Math.min(600,Math.floor((Math.min.apply(null,allMin.concat([600])))/60)*60);
+  var t1=Math.max(1440,Math.ceil((Math.max.apply(null,allMax.concat([1440])))/60)*60);
+  var pct=function(m){return ((m-t0)/(t1-t0)*100).toFixed(2)+'%';};
+  var ws=function(a,b){return (((b-a)/(t1-t0))*100).toFixed(2)+'%';};
+  // Tab scenari
+  var tabs='';
+  _sim.sc.forEach(function(s,i){tabs+='<button class="btn '+(i===_sim.cur?'ba':'bg')+' bs" onclick="simTab('+i+')">Scenario '+s.name+'</button> ';});
+  tabs+='<button class="btn bg bs" onclick="simNewScenario(true)" title="Nuovo scenario copiando quello attuale">＋ Copia</button> <button class="btn bg bs" onclick="simNewScenario(false)">＋ Vuoto</button>';
+  if(_sim.sc.length>1)tabs+=' <button class="btn bd bs" onclick="simDelScenario()">✕ Scenario '+sc.name+'</button>';
+  document.getElementById('simTabs').innerHTML=tabs;
+  // Assi orari
+  var ticks='';
+  for(var h=t0;h<t1;h+=60)ticks+='<span style="position:absolute;left:'+pct(h)+';top:0;font-size:9px;color:var(--txt2);transform:translateX(-50%)">'+String(Math.floor(h/60)%24).padStart(2,'0')+'</span>';
+  var tl='<div style="display:grid;grid-template-columns:78px 1fr;gap:4px 8px;align-items:center"><div></div><div style="position:relative;height:14px">'+ticks+'</div>';
+  simSale().forEach(function(sid){
+    var col=SALE[sid].col||'#888';
+    tl+='<div style="font-size:11px;font-weight:700;color:'+col+'">'+simEsc(SALE[sid].n)+'</div>';
+    tl+='<div style="position:relative;height:38px;background:var(--surf2);border:1px solid var(--bdr);border-radius:6px;overflow:hidden">';
+    for(var g=t0+60;g<t1;g+=60)tl+='<span style="position:absolute;left:'+pct(g)+';top:0;bottom:0;width:1px;background:var(--bdr);opacity:.6"></span>';
+    fixed.filter(function(x){return x.sala===sid;}).forEach(function(x){
+      var a=t2m(x.start),e=t2m(x.end);if(e<=a)e+=1440;
+      var isB=x.kind==='block';
+      tl+='<div title="'+simEsc((isB?'Blocco: ':'Evento: ')+x.label+' '+x.start+'–'+x.end)+'" style="position:absolute;left:'+pct(a)+';width:'+ws(a,e)+';top:0;bottom:0;'+(isB?'background:repeating-linear-gradient(45deg,rgba(232,74,74,.35),rgba(232,74,74,.35) 5px,rgba(232,74,74,.12) 5px,rgba(232,74,74,.12) 10px);border:1px dashed #e84a4a':'background:rgba(176,124,240,.35);border:1px solid #b07cf0')+';font-size:9px;overflow:hidden;white-space:nowrap;padding:2px 4px;box-sizing:border-box">'+simEsc(x.label)+'</div>';
+    });
+    sc.shows.filter(function(s){return s.sala===sid;}).forEach(function(s){
+      var f=S.films.find(function(x){return x.id===s.filmId;});
+      var a=t2m(s.start),e=simEnd(s);
+      tl+='<div title="'+simEsc((f?f.title:'?')+' '+s.start+'–'+s.end)+'" style="position:absolute;left:'+pct(a)+';width:'+ws(a,e)+';top:3px;bottom:3px;background:'+col+';color:#fff;border-radius:4px;font-size:10px;line-height:1.2;overflow:hidden;padding:2px 5px;box-sizing:border-box;box-shadow:0 0 0 1px rgba(0,0,0,.35)"><b>'+simEsc(f?f.title:'?')+'</b><br>'+s.start+'–'+s.end+'</div>';
+    });
+    tl+='</div>';
+  });
+  tl+='</div><div style="font-size:10px;color:var(--txt2);margin-top:6px">Tratteggio rosso = sala bloccata · viola = evento/prenotazione · colorato = spettacolo dello scenario</div>';
+  document.getElementById('simTimeline').innerHTML=tl;
+  // Tabella spettacoli
+  var rows=sc.shows.slice().sort(function(a,b){return t2m(a.start)-t2m(b.start);}).map(function(s){
+    var f=S.films.find(function(x){return x.id===s.filmId;});
+    return '<tr><td style="padding:3px 6px"><b>'+simEsc(f?f.title:'?')+'</b> <span style="color:var(--txt2);font-size:10px">'+(f&&f.duration?f.duration+"'":'')+'</span></td>'
+      +'<td style="padding:3px 4px"><select onchange="simUpd(\''+s.id+'\',\'sala\',this.value)">'+simSale().map(function(id){return '<option value="'+id+'"'+(id===s.sala?' selected':'')+'>'+simEsc(SALE[id].n)+'</option>';}).join('')+'</select></td>'
+      +'<td style="padding:3px 4px"><input type="time" step="300" value="'+s.start+'" onchange="simUpd(\''+s.id+'\',\'start\',this.value)" style="width:115px"></td>'
+      +'<td style="padding:3px 6px;color:var(--txt2)">→ '+s.end+'</td>'
+      +'<td style="padding:3px 4px"><select onchange="simUpd(\''+s.id+'\',\'interval\',this.value)">'+[15,20,25,30].map(function(v){return '<option value="'+v+'"'+((s.interval||20)===v?' selected':'')+'>'+v+' min</option>';}).join('')+'</select></td>'
+      +'<td style="padding:3px 4px"><button class="btn bd bs" onclick="simDel(\''+s.id+'\')">✕</button></td></tr>';
+  }).join('');
+  document.getElementById('simTable').innerHTML=rows?'<table style="width:100%;border-collapse:collapse;font-size:12px"><tr style="color:var(--txt2);font-size:10px;text-align:left"><th style="padding:2px 6px">Film</th><th>Sala</th><th>Inizio</th><th>Fine</th><th>Intervallo</th><th></th></tr>'+rows+'</table>':'<div style="font-size:12px;color:var(--txt2);padding:6px">Nessuno spettacolo in questo scenario — aggiungine uno qui sopra.</div>';
+  // Controlli
+  var ch=simChecks();
+  var errs=ch.filter(function(c){return c.sev==='err';}).length,warns=ch.length-errs;
+  var html=ch.length?'<div style="font-size:12px;margin-bottom:6px"><span style="color:#e84a4a;font-weight:700">⚠ '+errs+' blocchi</span> · <span style="color:#f0c040;font-weight:700">ℹ '+warns+' avvisi</span></div>'
+    :'<div style="font-size:13px;color:var(--grn);font-weight:700">✅ Nessun blocco: lo scenario '+sc.name+' è applicabile</div>';
+  ch.forEach(function(c){var col=c.sev==='err'?'#e84a4a':'#f0c040';html+='<div style="border:1px solid '+col+';border-left:3px solid '+col+';background:'+(c.sev==='err'?'rgba(232,74,74,.08)':'rgba(240,192,64,.06)')+';border-radius:6px;padding:6px 10px;margin-bottom:4px;font-size:12px">'+(c.sev==='err'?'⚠ ':'ℹ ')+c.msg+'</div>';});
+  document.getElementById('simChecks').innerHTML=html;
+  document.getElementById('simCount').textContent=sc.shows.length+' spettacol'+(sc.shows.length===1?'o':'i');
+  simHints();
+}
+// Suggerimenti: primo posto libero per il film scelto in ogni sala
+function simHints(){
+  var fid=document.getElementById('simFilm').value,box=document.getElementById('simHints');
+  var film=S.films.find(function(f){return f.id===fid;});
+  if(!film||!film.duration){box.innerHTML='';return;}
+  var intv=parseInt(document.getElementById('simInt').value)||20;
+  var h='<span style="font-size:11px;color:var(--txt2)">Primo posto libero:</span> ';
+  simSale().forEach(function(sid){
+    var t=simFirstFree(sid,film,intv);
+    h+=t==null?'<span class="oa-tag err">'+simEsc(SALE[sid].n)+': pieno</span> '
+      :'<button class="btn bg bs" onclick="simAdd(\''+sid+'\',\''+r5m(t)+'\',\''+fid+'\','+intv+')" title="Aggiungi allo scenario">'+simEsc(SALE[sid].n)+' '+r5m(t)+'</button> ';
+  });
+  box.innerHTML=h;
+}
+async function simApply(){
+  var sc=simCur(),day=_sim.day;
+  var real=S.shows.filter(function(s){return s.day===day;});
+  var keep=new Set(sc.shows.map(function(s){return s.id;}));
+  var del=real.filter(function(s){return !keep.has(s.id);});
+  var up=sc.shows.filter(function(s){
+    var o=real.find(function(r){return r.id===s.id;});
+    return !o||o.filmId!==s.filmId||salaId(o.sala)!==s.sala||o.start!==s.start||o.end!==s.end||(o.interval||20)!==s.interval;
+  });
+  if(!del.length&&!up.length){toast('Lo scenario coincide già con la programmazione reale','warn');return;}
+  var errs=simChecks().filter(function(c){return c.sev==='err';}).length;
+  var msg='Applicare lo scenario '+sc.name+' al '+fd(new Date(day+'T12:00:00'))+'?\n\n'
+    +'• '+up.filter(function(s){return !real.some(function(r){return r.id===s.id;});}).length+' spettacoli aggiunti\n'
+    +'• '+up.filter(function(s){return real.some(function(r){return r.id===s.id;});}).length+' modificati\n'
+    +'• '+del.length+' eliminati\n'
+    +(errs?'\n⚠ Attenzione: lo scenario ha '+errs+' blocchi non risolti.\n':'')
+    +'\nLa programmazione reale cambia subito.';
+  if(!confirm(msg))return;
+  var who=currentUser?.displayName||currentUser?.email||'';
+  for(var i=0;i<del.length;i++)await fbDS(del[i].id);
+  for(var j=0;j<up.length;j++){
+    var s=up[j],o=real.find(function(r){return r.id===s.id;});
+    await fbSS(Object.assign({},o||{},{id:s.id,filmId:s.filmId,sala:s.sala,day:day,start:s.start,end:s.end,interval:s.interval},
+      o?{updatedBy:who,updatedAt:new Date().toISOString()}:{createdBy:who,createdAt:new Date().toISOString(),note:''}));
+  }
+  toast('Scenario '+sc.name+' applicato','ok');
+  sc.shows=simFromReal(day);renderSim();
+}
+Object.assign(window,{openSim:openSim,simSetDay:simSetDay,simTab:simTab,simNewScenario:simNewScenario,simDelScenario:simDelScenario,simReset:simReset,simClear:simClear,simAdd:simAdd,simAddForm:simAddForm,simUpd:simUpd,simDel:simDel,simHints:simHints,simApply:simApply});
 
 function openGlobalOpt(){
   const wd=wdates();const days=wdays();
@@ -11089,6 +11329,7 @@ function showApp(user,role){
   // Hide prog edit buttons per segretaria e operatore senza permessi
   const isSecy=role==='segretaria';
   document.getElementById('btnGlobalOpt').style.display=isSecy?'none':'';
+  const btnSim=document.getElementById('btnSim');if(btnSim)btnSim.style.display=isSecy?'none':'';
   // Operatore cannot manage users (already hidden), but can do bookings
   // canManageBook = admin OR operatore OR segretaria
   window._userRole=role;
