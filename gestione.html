@@ -261,6 +261,9 @@ select option{background:var(--surf2);}
 .bkc-notes div{padding:0 11px 10px;white-space:pre-line;color:var(--txt);overflow-wrap:anywhere;}
 .bkc-actions{display:flex;gap:8px;margin-top:auto;padding:12px 14px;}
 .bkc-actions .btn:first-child{flex:1;justify-content:center;}
+#simBar{position:sticky;top:0;z-index:60;align-items:center;gap:10px;flex-wrap:wrap;background:#2b2140;color:#e9dcff;border:2px solid #b07cf0;border-radius:8px;padding:8px 12px;margin-bottom:10px;font-size:13px;}
+#simBar .sim-note{font-size:11px;opacity:.8;}
+body.sim-on #page-prog .day-block{box-shadow:0 0 0 1px rgba(176,124,240,.55);}
 .lfc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;}
 .lfc-grid.bkc-grid{grid-template-columns:repeat(auto-fill,minmax(270px,1fr));align-items:start;}
 .lfc-grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
@@ -889,6 +892,19 @@ textarea{background:var(--surf2);border:1px solid var(--bdr);color:var(--txt);
 
 <!-- PROGRAMMAZIONE -->
 <div id="page-prog" class="page on">
+  <!-- Barra simulazione: visibile solo in modalità simulazione (vedi simStart) -->
+  <div id="simBar" style="display:none">
+    <b>🧪 SIMULAZIONE</b><span class="sim-note">nulla viene salvato finché non premi «Applica»</span>
+    <span id="simTabs" style="display:flex;gap:4px;flex-wrap:wrap"></span>
+    <span id="simInfo" class="sim-note"></span>
+    <span style="margin-left:auto;display:flex;gap:6px;flex-wrap:wrap">
+      <button class="btn bg bs" onclick="simCopy()" title="Nuovo scenario copiando quello attuale">＋ Copia scenario</button>
+      <button class="btn bd bs" id="simDel" onclick="simDelScenario()" style="display:none">✕ Elimina scenario</button>
+      <button class="btn bg bs" onclick="simReset()">↺ Dal reale</button>
+      <button class="btn ba bs" onclick="simApply()">✔ Applica alla programmazione reale</button>
+      <button class="btn bg bs" onclick="simExit()">Esci</button>
+    </span>
+  </div>
   <!-- Avviso richieste/candidature in attesa — nascosto se non c'è nulla
        di nuovo, aggiornato da updateBadgeRichieste/updateBadgeCandidature
        (stesse funzioni che aggiornano già i pallini sulle tab) -->
@@ -930,7 +946,7 @@ textarea{background:var(--surf2);border:1px solid var(--bdr);color:var(--txt);
   <!-- Seconda riga controlli Programmazione -->
   <div style="display:flex;align-items:center;gap:8px;padding:6px 0 2px;flex-wrap:wrap;border-top:1px solid var(--bdr)">
     <button id="btnGlobalOpt" class="btn bg bs" onclick="openGlobalOpt()" style="color:var(--acc);border-color:rgba(232,200,74,.4)">⚡ Ottimizza Orari</button>
-    <button id="btnSim" class="btn bg bs" onclick="openSim()" style="color:#b07cf0;border-color:rgba(176,124,240,.4)" title="Prova combinazioni film/sala per un giorno, senza modificare la programmazione">🧪 Simula giornata</button>
+    <button id="btnSim" class="btn bg bs" onclick="simStart()" style="color:#b07cf0;border-color:rgba(176,124,240,.4)" title="Prova combinazioni film/sala per un giorno, senza modificare la programmazione">🧪 Simula giornata</button>
     <button id="btnVerifica" class="btn bg bs" onclick="openVerifica()" style="color:#4ae87a;border-color:rgba(74,232,122,.4)">🔍 Prog Check</button>
     <div id="plan-mode-wrap" style="display:flex;align-items:center;gap:6px;background:var(--surf2);border:1px solid var(--bdr);border-radius:7px;padding:4px 10px;cursor:pointer" onclick="togglePlanMode()" title="Film futuri oltre 60gg">
       <span id="plan-mode-icon" style="font-size:14px">📋</span>
@@ -3040,37 +3056,6 @@ textarea{background:var(--surf2);border:1px solid var(--bdr);color:var(--txt);
   </div>
 </div>
 
-<!-- MODAL SIMULATORE GIORNATA -->
-<div class="ov" id="ovSim">
-  <div class="modal" style="width:1100px;max-width:calc(100vw - 24px)">
-    <div class="mtitle">🧪 Simulatore giornata</div>
-    <div class="modal-body">
-      <div style="font-size:12px;color:var(--txt2);margin-bottom:10px">Prova le combinazioni di film, sale e orari di un giorno: <strong style="color:var(--txt)">non cambia nulla finché non premi «Applica»</strong>. I blocchi sala e gli eventi del giorno sono già considerati.</div>
-      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px">
-        <input type="date" id="simDay" onchange="simSetDay(this.value)">
-        <span id="simTabs" style="display:flex;gap:4px;flex-wrap:wrap"></span>
-        <span style="margin-left:auto;display:flex;gap:6px;align-items:center"><span id="simCount" style="font-size:11px;color:var(--txt2)"></span>
-          <button class="btn bg bs" onclick="simReset()">↺ Dal reale</button><button class="btn bg bs" onclick="simClear()">🗑 Svuota</button></span>
-      </div>
-      <div id="simTimeline" style="margin-bottom:12px"></div>
-      <div style="display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap;background:var(--surf2);border:1px solid var(--bdr);border-radius:8px;padding:10px;margin-bottom:8px">
-        <div style="flex:1;min-width:220px"><label class="flb">Film</label><select id="simFilm" onchange="simHints()" style="width:100%"></select></div>
-        <div><label class="flb">Sala</label><select id="simSala"></select></div>
-        <div><label class="flb">Inizio</label><input type="time" id="simStart" step="300" value="20:30" style="width:125px"></div>
-        <div><label class="flb">Intervallo</label><select id="simInt" onchange="simHints()"><option value="15">15 min</option><option value="20" selected>20 min</option><option value="25">25 min</option><option value="30">30 min</option></select></div>
-        <button class="btn ba" onclick="simAddForm()">＋ Aggiungi</button>
-      </div>
-      <div id="simHints" style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:12px"></div>
-      <div id="simTable" style="margin-bottom:12px"></div>
-      <div id="simChecks"></div>
-    </div>
-    <div class="mft">
-      <button class="btn bg" onclick="co('ovSim')">Chiudi</button>
-      <button class="btn ba" onclick="simApply()">✔ Applica alla programmazione reale</button>
-    </div>
-  </div>
-</div>
-
 <!-- MODAL OTTIMIZZA TUTTO -->
 <div class="ov" id="ovGlobalOpt">
   <div class="modal modal-wide">
@@ -4370,7 +4355,7 @@ textarea{background:var(--surf2);border:1px solid var(--bdr);color:var(--txt);
 </div>
 
 <script src="js/timbrature.js?v=20261029-1"></script>
-<script type="module" src="js/app.js?v=20261220-1100"></script>
+<script type="module" src="js/app.js?v=20261221-0900"></script>
 
 <!-- STATISTICHE (solo Admin) -->
 <div id="page-stats" class="page">
