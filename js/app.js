@@ -1921,14 +1921,23 @@ function simBar(){
   document.getElementById('simDel').style.display=_simSc.length>1?'':'none';
 }
 function simStart(day){
-  if(!_simOn){
-    _simReal=S.shows;
-    _simSc=[{name:'A',base:simClone(S.shows),shows:simClone(S.shows)}];
-    _simCur=0;_simOn=true;S.shows=_simSc[0].shows;
+  try{
+    if(!_simOn){
+      _simReal=S.shows;
+      _simSc=[{name:'A',base:simClone(S.shows),shows:simClone(S.shows)}];
+      _simCur=0;_simOn=true;S.shows=_simSc[0].shows;
+    }
+    setProgView('day');
+    if(typeof day==='string'&&day){const f=document.getElementById('fD');if(f){f.value=day;}}
+    rs();rl();simBar();
+    const bar=document.getElementById('simBar');
+    if(bar)bar.scrollIntoView({block:'start',behavior:'smooth'});
+    toast('🧪 Simulazione attiva: le modifiche non vengono salvate finché non premi «Applica»','warn');
+  }catch(e){
+    console.error('simStart',e);
+    toast('Errore avvio simulazione: '+(e&&e.message||e),'err');
+    if(_simOn){_simOn=false;S.shows=_simReal;_simSc=[];try{simBar();rs();}catch(e2){}}
   }
-  setProgView('day');
-  if(typeof day==='string'&&day){const f=document.getElementById('fD');if(f){f.value=day;}}
-  rs();rl();simBar();
 }
 function simTab(i){
   _simSc[_simCur].shows=S.shows;_simCur=i;S.shows=_simSc[i].shows;rs();rl();simBar();
