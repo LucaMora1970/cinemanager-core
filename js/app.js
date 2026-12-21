@@ -17,7 +17,7 @@ const db=getFirestore(app);
 // e qualunque altra scrittura viene bloccata. Così la vista "Per Giorno"
 // funziona esattamente come sempre (stessi pulsanti, stessi controlli) ma
 // niente arriva al database finché non si preme "Applica".
-let _simOn=false,_simReal=[],_simSc=[],_simCur=0,_simTimer=null;
+let _simOn=false,_simReal=[],_simSc=[],_simCur=0,_simTimer=null,_simPrevFD='all';
 async function setDoc(ref,data,opts){
   if(_simOn){
     if(ref&&typeof ref.path==='string'&&ref.path.indexOf('shows/')===0){
@@ -723,7 +723,7 @@ function rs(){
               <button class="sp-del" onclick="event.stopPropagation();delShow('${s.id}')">×</button>
               ${daysBadge}
               <div class="sp-title" style="${film?'':'color:#e84a4a'}">${film?film.title:'⚠ Film eliminato'}</div>
-              <div class="sp-time">${s.start} → ${s.end}</div>
+              <div class="sp-time">${s.start} → ${s.end}${film&&film.duration>0?` <span style="font-size:9px;opacity:.65">(${Math.floor(film.duration/60)}h${String(film.duration%60).padStart(2,'0')})</span>`:''}</div>
               ${prevChip}${tagHtml}
             </div>`);
           });
@@ -898,7 +898,9 @@ function rsTable(){
               if(diff>0) daysBadge='<span style="position:absolute;top:3px;right:4px;font-size:9px;font-weight:700;color:#fff;background:rgba(0,0,0,.35);border-radius:3px;padding:1px 4px;line-height:1.4" title="Giorno '+diff+' di programmazione">gg.'+diff+'</span>';
             }
             var durTxt='';
-            if(s.start&&s.end){
+            if(film&&film.duration>0){
+              durTxt=' <span style="font-size:9px;opacity:.65">('+Math.floor(film.duration/60)+'h'+String(film.duration%60).padStart(2,'0')+')</span>';
+            } else if(s.start&&s.end){
               var smm=parseInt(s.start.split(':')[0])*60+parseInt(s.start.split(':')[1]);
               var emm=parseInt(s.end.split(':')[0])*60+parseInt(s.end.split(':')[1]);
               if(emm<smm)emm+=24*60;
@@ -1926,6 +1928,7 @@ function simStart(day){
       _simReal=S.shows;
       _simSc=[{name:'A',base:simClone(S.shows),shows:simClone(S.shows)}];
       _simCur=0;_simOn=true;S.shows=_simSc[0].shows;
+      const f0=document.getElementById('fD');_simPrevFD=f0?f0.value:'all';
     }
     setProgView('day');
     if(typeof day==='string'&&day){const f=document.getElementById('fD');if(f){f.value=day;}}
@@ -1963,6 +1966,8 @@ function simExit(keepDraft){
   if(keepDraft!==true&&simChanges()&&!confirm('Uscire dalla simulazione? Le modifiche non applicate andranno perse.'))return false;
   const draft=S.shows;
   _simOn=false;S.shows=keepDraft===true?draft:_simReal;_simSc=[];
+  // Il filtro "Giorno" impostato dalla simulazione non deve restare: nasconderebbe il resto della settimana
+  const f1=document.getElementById('fD');if(f1)f1.value=_simPrevFD||'all';
   simBar();rs();rl();return true;
 }
 async function simApply(){
