@@ -292,12 +292,17 @@ function showProgramma(){
       html+=`<div class="days-list">`;
       Object.keys(byDay).sort().forEach(ds=>{
         const di=wd.indexOf(ds);const dayLbl=di>=0?DITB[di]+' '+fs(days[di]):ds;
-        const saleGruppo={};byDay[ds].forEach(s=>{if(!saleGruppo[s.sala])saleGruppo[s.sala]=[];saleGruppo[s.sala].push(s.start);});
         html+=`<div class="day-row"><span class="day-label">${dayLbl}</span><div class="times-wrap">`;
-        Object.keys(saleGruppo).sort().forEach(sala=>{
-          const si=SALE[sala]||{nome:sala,col:'#999'};
-          saleGruppo[sala].sort().forEach(t=>{html+=`<span class="time-pill">${t}</span>`;});
-          html+=`<span class="sala-chip"><span class="dot" style="background:${si.col}"></span>${esc(si.nome)}</span>`;
+        // ordinati per orario d'inizio; la sala si mostra quando cambia
+        const ord=byDay[ds].slice().sort((x,y)=>(x.start||'').localeCompare(y.start||''));
+        let prevSala=null;
+        ord.forEach((sh,i)=>{
+          html+=`<span class="time-pill">${sh.start}</span>`;
+          const nxt=ord[i+1];
+          if(!nxt||nxt.sala!==sh.sala){
+            const si=SALE[sh.sala]||{nome:sh.sala,col:'#999'};
+            html+=`<span class="sala-chip"><span class="dot" style="background:${si.col}"></span>${esc(si.nome)}</span>`;
+          }
         });
         html+=`</div></div>`;
       });
@@ -321,7 +326,7 @@ function showProgramma(){
         const di=wd.indexOf(ds);const dt2=new Date(ds+'T12:00:00');
         const dayLbl=di>=0?DITB[di]+' '+fs(days[di]):dt2.toLocaleDateString('it-IT',{day:'2-digit',month:'2-digit'});
         html+=`<div class="day-row"><span class="day-label">${dayLbl}</span><div class="times-wrap">`;
-        byDay[ds].forEach(d=>{
+        byDay[ds].slice().sort((x,y)=>(x.start||'').localeCompare(y.start||'')).forEach(d=>{
           html+=`<span class="time-pill">${d.start||''}</span>`;
           if(d.loc)html+=`<span class="loc-chip">📍 ${esc(d.loc)}</span>`;
         });

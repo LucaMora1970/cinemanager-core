@@ -529,7 +529,7 @@ function progRenderUsciteStrip(){
   cards.innerHTML=usciteFilms.map(f=>`
     <div style="flex:0 0 auto;min-width:160px;max-width:220px;background:var(--surf2);border:1px solid var(--bdr);border-radius:8px;padding:8px 10px">
       <div style="font-size:12px;font-weight:600;color:var(--txt);white-space:nowrap;overflow:hidden;text-overflow:ellipsis" title="${richEsc(f.title)}">${richEsc(f.title)}</div>
-      <div style="font-size:11px;color:var(--txt2);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${richEsc(f.distributor||'—')}</div>
+      <div style="font-size:11px;color:var(--txt2);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${richEsc(f.distributor||'—')}${f.release?` <span style="font-size:9px;opacity:.7">· ${(()=>{const d=new Date(f.release+'T12:00:00');return isNaN(d)?'':['dom','lun','mar','mer','gio','ven','sab'][d.getDay()]+' '+String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0');})()}</span>`:''}</div>
     </div>
   `).join('');
 }
