@@ -1914,6 +1914,27 @@
       grid-area: title;
     }
 
+    .hero-today-item-card.has-dtsx {
+      grid-template-areas: "time title" ". chip" ". meta";
+    }
+    .hero-today-item-card .dtsx-chip {
+      grid-area: chip;
+      justify-self: start;
+      align-self: center;
+      cursor: pointer;
+      border: 1px solid var(--orange);
+      border-radius: 10px;
+      padding: 3px 8px;
+      font-size: .5rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      line-height: 1;
+      white-space: nowrap;
+      color: inherit;
+    }
+    .hero-today-item-card .dtsx-chip:hover { background: rgba(240,128,26,.14); }
+
     .hero-today-action-row {
       grid-area: meta;
       display: flex;
@@ -5953,8 +5974,9 @@
        frase intera al posto di "Biglietti"/"Prevendita" — stesso pillolo
        arancio pieno, ma testo più piccolo, a sinistra e libero di andare
        a capo (niente più nowrap/centrato pensati per un orario) */
-    .time-big .dtsx-chip{display:inline-block;margin-top:6px;border:1px solid currentColor;border-radius:10px;padding:3px 8px;font-size:.5rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;line-height:1;white-space:nowrap;color:var(--white)}
+    .time-big .dtsx-chip{cursor:pointer;transition:background .2s;display:inline-block;margin-top:6px;border:1px solid currentColor;border-radius:10px;padding:3px 8px;font-size:.5rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;line-height:1;white-space:nowrap;color:var(--white)}
     .film-photo-overlay .time-big .dtsx-chip{color:#2c2d2d;border-color:#2c2d2d}
+    .time-big .dtsx-chip:hover{background:rgba(44,45,45,.18)}
     .time-big-dtsx {
       display: block;
       max-width: 100%;
@@ -7266,7 +7288,7 @@
         <img src="https://image.tmdb.org/t/p/w500/pYN5Zjc3l1hj2hMeBbzRYDYTC1E.jpg" alt="" loading="lazy">
         <div class="film-photo-scrim"></div>
         <div class="film-photo-overlay">
-          <div class="row-times"><a class="time-big" href="https://multisala.mendrisiocinema.ch/film/jumanji-open-world_2026/53319#sala" target="_blank" rel="noopener">13:30<span class="sala">Teatro</span><span class="dtsx-chip">Laser · DTS:X</span></a><a class="time-big" href="https://multisala.mendrisiocinema.ch/film/jumanji-open-world_2026/53331#sala" target="_blank" rel="noopener">21:00<span class="sala">Ciak</span></a></div>
+          <div class="row-times"><a class="time-big" href="https://multisala.mendrisiocinema.ch/film/jumanji-open-world_2026/53319#sala" target="_blank" rel="noopener">13:30<span class="sala">Teatro</span><span class="dtsx-chip" role="button" tabindex="0" onclick="event.preventDefault();event.stopPropagation();openLaserDtsxModal()" onkeydown="if(event.key==='Enter'){event.preventDefault();event.stopPropagation();openLaserDtsxModal();}" aria-haspopup="dialog" aria-label="Laser Image e Audio Immersivo DTS:X">Laser · DTS:X</span></a><a class="time-big" href="https://multisala.mendrisiocinema.ch/film/jumanji-open-world_2026/53331#sala" target="_blank" rel="noopener">21:00<span class="sala">Ciak</span></a></div>
         </div>
       </div>
       <div class="film-row">
@@ -7306,7 +7328,7 @@
         <img src="https://firebasestorage.googleapis.com/v0/b/cinemanager-4c67c.firebasestorage.app/o/films%2Fbackdrop_1792768825362.jpg?alt=media&amp;token=887d6f8c-e6b3-45b8-be55-d8c032bdca6a" alt="" loading="lazy">
         <div class="film-photo-scrim"></div>
         <div class="film-photo-overlay">
-          <div class="row-times"><a class="time-big" href="https://multisala.mendrisiocinema.ch/film/avengers-doomsday_2026/53318#sala" target="_blank" rel="noopener">13:30<span class="sala">1908</span></a><a class="time-big" href="https://multisala.mendrisiocinema.ch/film/avengers-doomsday_2026/53323#sala" target="_blank" rel="noopener">16:05<span class="sala">Teatro</span><span class="dtsx-chip">Laser · DTS:X</span></a><a class="time-big" href="https://multisala.mendrisiocinema.ch/film/avengers-doomsday_2026/53332#sala" target="_blank" rel="noopener">21:10<span class="sala">Teatro</span><span class="dtsx-chip">Laser · DTS:X</span></a></div>
+          <div class="row-times"><a class="time-big" href="https://multisala.mendrisiocinema.ch/film/avengers-doomsday_2026/53318#sala" target="_blank" rel="noopener">13:30<span class="sala">1908</span></a><a class="time-big" href="https://multisala.mendrisiocinema.ch/film/avengers-doomsday_2026/53323#sala" target="_blank" rel="noopener">16:05<span class="sala">Teatro</span><span class="dtsx-chip" role="button" tabindex="0" onclick="event.preventDefault();event.stopPropagation();openLaserDtsxModal()" onkeydown="if(event.key==='Enter'){event.preventDefault();event.stopPropagation();openLaserDtsxModal();}" aria-haspopup="dialog" aria-label="Laser Image e Audio Immersivo DTS:X">Laser · DTS:X</span></a><a class="time-big" href="https://multisala.mendrisiocinema.ch/film/avengers-doomsday_2026/53332#sala" target="_blank" rel="noopener">21:10<span class="sala">Teatro</span><span class="dtsx-chip" role="button" tabindex="0" onclick="event.preventDefault();event.stopPropagation();openLaserDtsxModal()" onkeydown="if(event.key==='Enter'){event.preventDefault();event.stopPropagation();openLaserDtsxModal();}" aria-haspopup="dialog" aria-label="Laser Image e Audio Immersivo DTS:X">Laser · DTS:X</span></a></div>
         </div>
       </div>
       <div class="film-row">
@@ -7925,7 +7947,7 @@ const SALE={'1':{nome:'Teatro'},'2':{nome:'Ciak'},'3':{nome:'1908'},'4':{nome:'M
 // dal badge nell'hero (openLaserDtsxModal)
 const LASER_DTSX_SALA='1';
 // Chip «Laser · DTS:X» sotto «Teatro» nelle schede orari (stesso chip della scheda film)
-const DTSX_CHIP_HTML='<span class="dtsx-chip">Laser · DTS:X</span>';
+const DTSX_CHIP_HTML='<span class="dtsx-chip" role="button" tabindex="0" onclick="event.preventDefault();event.stopPropagation();openLaserDtsxModal()" onkeydown="if(event.key===\'Enter\'){event.preventDefault();event.stopPropagation();openLaserDtsxModal();}" aria-haspopup="dialog" aria-label="Laser Image e Audio Immersivo DTS:X">Laser · DTS:X</span>';
 const DITB=['Giovedì','Venerdì','Sabato','Domenica','Lunedì','Martedì','Mercoledì'];
 const DITB_SHORT=['Gio','Ven','Sab','Dom','Lun','Mar','Mer'];
 const DOW_NAMES=['Domenica','Lunedì','Martedì','Mercoledì','Giovedì','Venerdì','Sabato'];
@@ -8316,7 +8338,7 @@ function heroTodayItemsForDay(dayStr){
     const ticket=e.ticketUrl||TICKET_DEFAULT;
     (e.times||[]).forEach(t=>{
       if(!t.start)return;
-      items.push({start:t.start,title:e.title,ticket:showTicketUrl(t,ticket),isOA:!!e.isOA,loc:e.isOA?e.loc:'',sala:t.sala,cinewow:!!e.cinewow,genre:e.genre||'',duration:e.duration||0});
+      items.push({start:t.start,title:e.title,ticket:showTicketUrl(t,ticket),isOA:!!e.isOA,loc:e.isOA?e.loc:'',sala:t.sala,dtsx:t.sala===LASER_DTSX_SALA&&!!t.dtsx,cinewow:!!e.cinewow,genre:e.genre||'',duration:e.duration||0});
     });
   });
   items.sort((a,b)=>(a.start||'').localeCompare(b.start||''));
@@ -8376,8 +8398,9 @@ function heroTodayItemHtml(it,extraClass){
   if(salaNome)metaParts.push(`Sala ${salaNome}`);
   if(endTime)metaParts.push(`Fine film ${endTime}`);
   const meta=metaParts.join(' · ');
-  return `<a class="hero-today-item hero-today-item-card${extraClass||''}" href="${esc(it.ticket)}" target="_blank" rel="noopener">`
+  return `<a class="hero-today-item hero-today-item-card${it.dtsx?' has-dtsx':''}${extraClass||''}" href="${esc(it.ticket)}" target="_blank" rel="noopener">`
     +`<span class="hero-today-time">${esc(it.start)}</span>`
+    +(it.dtsx?DTSX_CHIP_HTML:'')
     +`<span class="hero-today-title">${cinewowMark(it)}${esc(it.title)}</span>`
     +`<span class="hero-today-action-row">${meta?`<span class="hero-today-meta">${esc(meta)}</span>`:'<span></span>'}<span class="hero-today-buy">Biglietti <span class="hero-today-buy-chev">›</span></span></span>`
     +`</a>`;
