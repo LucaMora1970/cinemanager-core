@@ -5953,6 +5953,8 @@
        frase intera al posto di "Biglietti"/"Prevendita" — stesso pillolo
        arancio pieno, ma testo più piccolo, a sinistra e libero di andare
        a capo (niente più nowrap/centrato pensati per un orario) */
+    .time-big .dtsx-chip{display:inline-block;margin-top:6px;border:1px solid currentColor;border-radius:10px;padding:3px 8px;font-size:.5rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;line-height:1;white-space:nowrap;color:var(--white)}
+    .film-photo-overlay .time-big .dtsx-chip{color:#2c2d2d;border-color:#2c2d2d}
     .time-big-dtsx {
       display: block;
       max-width: 100%;
@@ -7264,7 +7266,7 @@
         <img src="https://image.tmdb.org/t/p/w500/pYN5Zjc3l1hj2hMeBbzRYDYTC1E.jpg" alt="" loading="lazy">
         <div class="film-photo-scrim"></div>
         <div class="film-photo-overlay">
-          <div class="row-times"><a class="time-big" href="https://multisala.mendrisiocinema.ch/film/jumanji-open-world_2026/53319#sala" target="_blank" rel="noopener">13:30<span class="sala">Teatro · Laser e Audio Immersivo DTS-X</span></a><a class="time-big" href="https://multisala.mendrisiocinema.ch/film/jumanji-open-world_2026/53331#sala" target="_blank" rel="noopener">21:00<span class="sala">Ciak</span></a></div>
+          <div class="row-times"><a class="time-big" href="https://multisala.mendrisiocinema.ch/film/jumanji-open-world_2026/53319#sala" target="_blank" rel="noopener">13:30<span class="sala">Teatro</span><span class="dtsx-chip">Laser · DTS:X</span></a><a class="time-big" href="https://multisala.mendrisiocinema.ch/film/jumanji-open-world_2026/53331#sala" target="_blank" rel="noopener">21:00<span class="sala">Ciak</span></a></div>
         </div>
       </div>
       <div class="film-row">
@@ -7304,7 +7306,7 @@
         <img src="https://firebasestorage.googleapis.com/v0/b/cinemanager-4c67c.firebasestorage.app/o/films%2Fbackdrop_1792768825362.jpg?alt=media&amp;token=887d6f8c-e6b3-45b8-be55-d8c032bdca6a" alt="" loading="lazy">
         <div class="film-photo-scrim"></div>
         <div class="film-photo-overlay">
-          <div class="row-times"><a class="time-big" href="https://multisala.mendrisiocinema.ch/film/avengers-doomsday_2026/53318#sala" target="_blank" rel="noopener">13:30<span class="sala">1908</span></a><a class="time-big" href="https://multisala.mendrisiocinema.ch/film/avengers-doomsday_2026/53323#sala" target="_blank" rel="noopener">16:05<span class="sala">Teatro · Laser e Audio Immersivo DTS-X</span></a><a class="time-big" href="https://multisala.mendrisiocinema.ch/film/avengers-doomsday_2026/53332#sala" target="_blank" rel="noopener">21:10<span class="sala">Teatro · Laser e Audio Immersivo DTS-X</span></a></div>
+          <div class="row-times"><a class="time-big" href="https://multisala.mendrisiocinema.ch/film/avengers-doomsday_2026/53318#sala" target="_blank" rel="noopener">13:30<span class="sala">1908</span></a><a class="time-big" href="https://multisala.mendrisiocinema.ch/film/avengers-doomsday_2026/53323#sala" target="_blank" rel="noopener">16:05<span class="sala">Teatro</span><span class="dtsx-chip">Laser · DTS:X</span></a><a class="time-big" href="https://multisala.mendrisiocinema.ch/film/avengers-doomsday_2026/53332#sala" target="_blank" rel="noopener">21:10<span class="sala">Teatro</span><span class="dtsx-chip">Laser · DTS:X</span></a></div>
         </div>
       </div>
       <div class="film-row">
@@ -7922,6 +7924,8 @@ const SALE={'1':{nome:'Teatro'},'2':{nome:'Ciak'},'3':{nome:'1908'},'4':{nome:'M
 // "DTS:X" spuntata in gestione (film.dtsx) — vedi anche il popup omonimo aperto
 // dal badge nell'hero (openLaserDtsxModal)
 const LASER_DTSX_SALA='1';
+// Chip «Laser · DTS:X» sotto «Teatro» nelle schede orari (stesso chip della scheda film)
+const DTSX_CHIP_HTML='<span class="dtsx-chip">Laser · DTS:X</span>';
 const DITB=['Giovedì','Venerdì','Sabato','Domenica','Lunedì','Martedì','Mercoledì'];
 const DITB_SHORT=['Gio','Ven','Sab','Dom','Lun','Mar','Mer'];
 const DOW_NAMES=['Domenica','Lunedì','Martedì','Mercoledì','Giovedì','Venerdì','Sabato'];
@@ -8139,8 +8143,9 @@ function timePillsBig(times,loc,ticket,activeDay,dayChip){
   return times.slice().sort((a,b)=>(a.start||'').localeCompare(b.start||'')).map(t=>{
     const si=t.sala?SALE[t.sala]:null;
     const laserDtsx=t.sala===LASER_DTSX_SALA&&!!t.dtsx;
-    const subLine=[si?si.nome:'',laserDtsx?'Laser e Audio Immersivo DTS-X':'',loc?`📍 ${loc}`:''].filter(Boolean).map(esc).join(' · ');
-    return `<a class="time-big${loc?' oa':''}" href="${esc(showTicketUrl(t,ticket))}" target="_blank" rel="noopener">${dayChipHtml}${esc(t.start||'')}${subLine?`<span class="sala">${subLine}</span>`:''}</a>${discBadge}`;
+    const subLine=[si?esc(si.nome):'',loc?esc(`📍 ${loc}`):''].filter(Boolean).join(' · ');
+    const dtsxChip=laserDtsx?DTSX_CHIP_HTML:'';
+    return `<a class="time-big${loc?' oa':''}" href="${esc(showTicketUrl(t,ticket))}" target="_blank" rel="noopener">${dayChipHtml}${esc(t.start||'')}${subLine?`<span class="sala">${subLine}</span>`:''}${dtsxChip}</a>${discBadge}`;
   }).join('');
 }
 
